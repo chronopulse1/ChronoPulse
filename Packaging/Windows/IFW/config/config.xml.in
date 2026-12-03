@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Installer>
+    <Name>ChronoPulse</Name>
+    <Version>@IFW_COMPONENT_VERSION@</Version>
+    <Title>ChronoPulse Setup</Title>
+    <Publisher>ChronoPulse</Publisher>
+    <InstallerApplicationIcon>chronopulse</InstallerApplicationIcon>
+    <InstallerWindowIcon>chronopulse-window.png</InstallerWindowIcon>
+    <Logo>chronopulse-logo.png</Logo>
+    <ControlScript>controller.qs</ControlScript>
+
+    <StartMenuDir>ChronoPulse</StartMenuDir>
+    <TargetDir>@ApplicationsDirX64@/ChronoPulse</TargetDir>
+    <MaintenanceToolName>ChronoPulseMaintenanceTool</MaintenanceToolName>
+    <MaintenanceToolIniFile>ChronoPulseMaintenanceTool.ini</MaintenanceToolIniFile>
+    <AllowRepositoriesForOfflineInstaller>true</AllowRepositoriesForOfflineInstaller>
+    <RepositorySettingsPageVisible>false</RepositorySettingsPageVisible>
+
+    <RunProgram>@TargetDir@/ChronoPulse.exe</RunProgram>
+    <RunProgramDescription>Launch ChronoPulse</RunProgramDescription>
+
+    <AllowNonAsciiCharacters>true</AllowNonAsciiCharacters>
+    <WizardDefaultWidth>760</WizardDefaultWidth>
+    <WizardDefaultHeight>520</WizardDefaultHeight>
+</Installer>

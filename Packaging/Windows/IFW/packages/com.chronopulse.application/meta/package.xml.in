@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package>
+    <DisplayName>ChronoPulse</DisplayName>
+    <Description>Mechanical watch timing and analysis application.</Description>
+    <Version>@IFW_COMPONENT_VERSION@</Version>
+    <ReleaseDate>@RELEASE_DATE@</ReleaseDate>
+    <Default>true</Default>
+    <Essential>true</Essential>
+    <ForcedInstallation>true</ForcedInstallation>
+    <Script>installscript.qs</Script>
+    <Licenses>
+        <License name="ChronoPulse License Agreement" file="ChronoPulseLicenseAgreement.txt" />
+    </Licenses>
+</Package>

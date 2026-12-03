@@ -1,0 +1,16 @@
+ChronoPulse Results all at 52 Lift Angle, Integration Time 20s
+==============================================================
+18000BPH_Watham.wav			        s/d +20.9  BE 0.6 AMP Onset 309 Peak 287
+21600BPH_8215_InCase .wav           s/d  +4.1  BE 0.3 AMP Onset 287 Peak 278
+21600BPH_8215_jubilee .wav	        s/d -15.5  BE 0.0 AMP Onset 300 Peak 279
+21600BPH_NH35.wav                   s/d  +5.5  BE 0.1 AMP Onset 261 Peak 254
+21600BPH_NH39A.wav                  s/d +17.3  BE 0.4 AMP Onset 328 Peak 318
+21600BPH_ST3600.wav                 s/d +11.9  BE 0.3 AMP Onset 327 Peak 292
+28800BPH_3135_hulk.wav              s/d +16.1  BE 0.0 AMP Onset 301 Peak 276
+28800BPH_3235_FreeSprung.wav        s/d  +5.2  BE 0.2 AMP Onset 240 Peak 232
+28800BPH_3235_Starbucks.wav         s/d  +2.3  BE 0.2 AMP Onset 214 Peak 206
+Switch21600To28800.wav              s/d  +7.1  BE 0.0 AMP Onset 302 Peak 264
+
+21600BPH_NH35_On_Off45_on60.wav     s/d  -1.2  BE 0.1 AMP Onset 252 Peak 246 one dot of scatter at begining, scatter at 3/4
+21600BPH_NH35_On_Off45_3135on60.wav s/d +11.6  BE 0.1 AMP Onset 304 Peak 285 ...some scatter at begining
+28800BPH_3135_On_Off45_NH35on60.wav s/d  +3.2  BE 0.0 AMP Onset 253 Peak 247

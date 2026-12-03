@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>AudioCalibrationHistoryDialog</class>
+ <widget class="QDialog" name="AudioCalibrationHistoryDialog">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>920</width><height>480</height></rect>
+  </property>
+  <property name="windowTitle"><string>Sound-Card Calibration History</string></property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <property name="spacing"><number>10</number></property>
+   <item>
+    <widget class="QLabel" name="HistoryExplanationLabel">
+     <property name="text"><string>Completed calibrations are retained as immutable records. Select the active result used by Live measurements, inspect diagnostics, export a record, or remove an obsolete entry.</string></property>
+     <property name="wordWrap"><bool>true</bool></property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QTableWidget" name="HistoryTableWidget">
+     <property name="selectionMode"><enum>QAbstractItemView::SelectionMode::SingleSelection</enum></property>
+     <property name="selectionBehavior"><enum>QAbstractItemView::SelectionBehavior::SelectRows</enum></property>
+     <property name="editTriggers"><set>QAbstractItemView::EditTrigger::NoEditTriggers</set></property>
+     <property name="alternatingRowColors"><bool>true</bool></property>
+     <property name="sortingEnabled"><bool>false</bool></property>
+     <property name="columnCount"><number>7</number></property>
+     <property name="rowCount"><number>0</number></property>
+     <column><property name="text"><string>Active</string></property></column>
+     <column><property name="text"><string>Completed</string></property></column>
+     <column><property name="text"><string>Measured rate</string></property></column>
+     <column><property name="text"><string>Difference</string></property></column>
+     <column><property name="text"><string>Grade</string></property></column>
+     <column><property name="text"><string>Allowance</string></property></column>
+     <column><property name="text"><string>Version</string></property></column>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="actionLayout">
+     <item><widget class="QPushButton" name="MakeActiveButton"><property name="text"><string>Make Active</string></property></widget></item>
+     <item><widget class="QPushButton" name="DetailsButton"><property name="text"><string>View Details</string></property></widget></item>
+     <item><widget class="QPushButton" name="ExportButton"><property name="text"><string>Export Diagnostics…</string></property></widget></item>
+     <item><widget class="QPushButton" name="DeleteButton"><property name="text"><string>Delete</string></property></widget></item>
+     <item>
+      <spacer name="horizontalSpacer"><property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer>
+     </item>
+     <item><widget class="QPushButton" name="CloseButton"><property name="text"><string>Close</string></property></widget></item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=ChronoPulse
+Comment=Mechanical watch timing and analysis
+Exec=ChronoPulse
+Icon=chronopulse
+Terminal=false
+Categories=Utility;Engineering;

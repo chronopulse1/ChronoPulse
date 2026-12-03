@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Installer>
+    <Name>ChronoPulse</Name>
+    <Version>@IFW_COMPONENT_VERSION@</Version>
+    <Title>ChronoPulse Setup</Title>
+    <Publisher>ChronoPulse</Publisher>
+    <InstallerApplicationIcon>ChronoPulse_AppIcon</InstallerApplicationIcon>
+    <Logo>chronopulse-logo.png</Logo>
+    <ControlScript>controller.qs</ControlScript>
+
+    <!--
+      Install the real ChronoPulse.app bundle into a dedicated folder inside
+      /Applications, with Qt IFW's maintenance tool and component database
+      alongside it. A real bundle under /Applications is indexed by Spotlight
+      and shown in Launchpad/Apps like any other Mac application.
+
+      /Applications is group-writable for administrator accounts, so neither
+      installation nor uninstallation elevates. Do not move the target into a
+      root-owned system path such as /Library/Application Support: that
+      routes every file operation - including the uninstaller deleting its
+      own running ChronoPulseMaintenanceTool.app - through Qt IFW's elevated
+      helper process, which fails on macOS during full uninstall ("Cannot
+      remove directory ... Undefined error: 0"). A hidden per-user target
+      (~/Library/...) with an /Applications symlink is also not acceptable:
+      Spotlight excludes Library folders, so the app disappears from
+      Launchpad/Apps and Finder shows a link badge.
+    -->
+    <TargetDir>@ApplicationsDir@/ChronoPulse</TargetDir>
+    <MaintenanceToolName>ChronoPulseMaintenanceTool</MaintenanceToolName>
+    <MaintenanceToolIniFile>ChronoPulseMaintenanceTool.ini</MaintenanceToolIniFile>
+    <RemoveTargetDir>true</RemoveTargetDir>
+
+    <RunProgram>@TargetDir@/ChronoPulse.app/Contents/MacOS/ChronoPulse</RunProgram>
+    <RunProgramDescription>Launch ChronoPulse</RunProgramDescription>
+
+    <AllowNonAsciiCharacters>true</AllowNonAsciiCharacters>
+    <AllowSpaceInPath>true</AllowSpaceInPath>
+    <AllowRepositoriesForOfflineInstaller>true</AllowRepositoriesForOfflineInstaller>
+    <RepositorySettingsPageVisible>false</RepositorySettingsPageVisible>
+    <SupportsModify>false</SupportsModify>
+
+@REMOTE_REPOSITORY_BLOCK@
+
+    <WizardDefaultWidth>760</WizardDefaultWidth>
+    <WizardDefaultHeight>520</WizardDefaultHeight>
+</Installer>

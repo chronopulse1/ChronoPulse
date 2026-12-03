@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=ChronoPulse
+Comment=Mechanical watch timing and analysis
+Exec=@CHRONOPULSE_DESKTOP_EXEC@
+TryExec=@CHRONOPULSE_DESKTOP_EXEC@
+Icon=chronopulse
+Terminal=false
+Categories=Utility;Engineering;Science;
+StartupNotify=true
+StartupWMClass=ChronoPulse

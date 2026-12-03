@@ -1,0 +1,3375 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1280</width>
+    <height>750</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>1280</width>
+    <height>750</height>
+   </size>
+  </property>
+  <property name="maximumSize">
+   <size>
+    <width>16777215</width>
+    <height>16777215</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>ChronoPulse</string>
+  </property>
+  <widget class="QWidget" name="CentralWidget">
+   <widget class="QFrame" name="MeasurementFrame">
+    <property name="geometry">
+     <rect>
+      <x>8</x>
+      <y>8</y>
+      <width>1264</width>
+      <height>82</height>
+     </rect>
+    </property>
+    <property name="frameShape">
+     <enum>QFrame::Shape::StyledPanel</enum>
+    </property>
+    <property name="frameShadow">
+     <enum>QFrame::Shadow::Raised</enum>
+    </property>
+    <widget class="QFrame" name="RateDisplayFrame">
+     <property name="geometry">
+      <rect>
+       <x>288</x>
+       <y>8</y>
+       <width>186</width>
+       <height>66</height>
+      </rect>
+     </property>
+     <property name="frameShape">
+      <enum>QFrame::Shape::StyledPanel</enum>
+     </property>
+     <property name="frameShadow">
+      <enum>QFrame::Shadow::Raised</enum>
+     </property>
+     <widget class="QLabel" name="RateLabel">
+      <property name="geometry">
+       <rect>
+        <x>40</x>
+        <y>6</y>
+        <width>138</width>
+        <height>22</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QLabel#RateLabel { font-size: 11pt; font-weight: 650; }</string>
+      </property>
+      <property name="text">
+       <string>Rate</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="RateValueLabel">
+      <property name="geometry">
+       <rect>
+        <x>10</x>
+        <y>30</y>
+        <width>168</width>
+        <height>34</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QLabel#RateValueLabel { font-size: 19pt; font-weight: 800; }</string>
+      </property>
+      <property name="text">
+       <string>+0.0 s/d</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+      </property>
+     </widget>
+     <widget class="QLabel" name="RateIconLabel">
+      <property name="geometry">
+       <rect>
+        <x>10</x>
+        <y>5</y>
+        <width>22</width>
+        <height>22</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignmentFlag::AlignCenter</set>
+      </property>
+     </widget>
+     <widget class="QLabel" name="RateTrustBadge">
+      <property name="geometry">
+       <rect>
+        <x>130</x>
+        <y>5</y>
+        <width>48</width>
+        <height>20</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignmentFlag::AlignCenter</set>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QFrame" name="BeatErrorDisplayFrame">
+     <property name="geometry">
+      <rect>
+       <x>482</x>
+       <y>8</y>
+       <width>186</width>
+       <height>66</height>
+      </rect>
+     </property>
+     <property name="frameShape">
+      <enum>QFrame::Shape::StyledPanel</enum>
+     </property>
+     <property name="frameShadow">
+      <enum>QFrame::Shadow::Raised</enum>
+     </property>
+     <widget class="QLabel" name="BeatErrorLabel">
+      <property name="geometry">
+       <rect>
+        <x>40</x>
+        <y>6</y>
+        <width>138</width>
+        <height>22</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QLabel#BeatErrorLabel { font-size: 11pt; font-weight: 650; }</string>
+      </property>
+      <property name="text">
+       <string>Beat Error</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+      </property>
+     </widget>
+     <widget class="QLabel" name="BeatErrorValueLabel">
+      <property name="geometry">
+       <rect>
+        <x>10</x>
+        <y>30</y>
+        <width>168</width>
+        <height>34</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QLabel#BeatErrorValueLabel { font-size: 19pt; font-weight: 800; }</string>
+      </property>
+      <property name="text">
+       <string>0.0 ms</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+      </property>
+     </widget>
+     <widget class="QLabel" name="BeatErrorIconLabel">
+      <property name="geometry">
+       <rect>
+        <x>10</x>
+        <y>5</y>
+        <width>22</width>
+        <height>22</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignmentFlag::AlignCenter</set>
+      </property>
+     </widget>
+     <widget class="QLabel" name="BeatErrorTrustBadge">
+      <property name="geometry">
+       <rect>
+        <x>130</x>
+        <y>5</y>
+        <width>48</width>
+        <height>20</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignmentFlag::AlignCenter</set>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QFrame" name="AmplitudeDisplayFrame">
+     <property name="geometry">
+      <rect>
+       <x>676</x>
+       <y>8</y>
+       <width>186</width>
+       <height>66</height>
+      </rect>
+     </property>
+     <property name="frameShape">
+      <enum>QFrame::Shape::StyledPanel</enum>
+     </property>
+     <property name="frameShadow">
+      <enum>QFrame::Shadow::Raised</enum>
+     </property>
+     <widget class="QLabel" name="AmplitudeLabel">
+      <property name="geometry">
+       <rect>
+        <x>40</x>
+        <y>6</y>
+        <width>138</width>
+        <height>22</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QLabel#AmplitudeLabel { font-size: 11pt; font-weight: 650; }</string>
+      </property>
+      <property name="text">
+       <string>Amplitude</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+      </property>
+     </widget>
+     <widget class="QLabel" name="AmplitudeValueLabel">
+      <property name="geometry">
+       <rect>
+        <x>10</x>
+        <y>30</y>
+        <width>168</width>
+        <height>34</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QLabel#AmplitudeValueLabel { font-size: 19pt; font-weight: 800; }</string>
+      </property>
+      <property name="text">
+       <string>300°</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+      </property>
+     </widget>
+     <widget class="QLabel" name="AmplitudeIconLabel">
+      <property name="geometry">
+       <rect>
+        <x>10</x>
+        <y>5</y>
+        <width>22</width>
+        <height>22</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignmentFlag::AlignCenter</set>
+      </property>
+     </widget>
+     <widget class="QLabel" name="AmplitudeTrustBadge">
+      <property name="geometry">
+       <rect>
+        <x>130</x>
+        <y>5</y>
+        <width>48</width>
+        <height>20</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignmentFlag::AlignCenter</set>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QFrame" name="BPHDisplayFrame">
+     <property name="geometry">
+      <rect>
+       <x>870</x>
+       <y>8</y>
+       <width>186</width>
+       <height>66</height>
+      </rect>
+     </property>
+     <property name="frameShape">
+      <enum>QFrame::Shape::StyledPanel</enum>
+     </property>
+     <property name="frameShadow">
+      <enum>QFrame::Shadow::Raised</enum>
+     </property>
+     <widget class="QLabel" name="BPHLabel">
+      <property name="geometry">
+       <rect>
+        <x>40</x>
+        <y>6</y>
+        <width>138</width>
+        <height>22</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">font-size: 11pt; font-weight: 650;</string>
+      </property>
+      <property name="text">
+       <string>BPH-Auto</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+      </property>
+     </widget>
+     <widget class="QLabel" name="BPHValueLabel">
+      <property name="geometry">
+       <rect>
+        <x>10</x>
+        <y>30</y>
+        <width>168</width>
+        <height>34</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QLabel#BPHValueLabel { font-size: 19pt; font-weight: 800; }</string>
+      </property>
+      <property name="text">
+       <string>-----</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+      </property>
+     </widget>
+     <widget class="QLabel" name="BPHIconLabel">
+      <property name="geometry">
+       <rect>
+        <x>10</x>
+        <y>5</y>
+        <width>22</width>
+        <height>22</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignmentFlag::AlignCenter</set>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QFrame" name="LiftAngleDisplayFrame">
+     <property name="geometry">
+      <rect>
+       <x>1064</x>
+       <y>8</y>
+       <width>186</width>
+       <height>66</height>
+      </rect>
+     </property>
+     <property name="frameShape">
+      <enum>QFrame::Shape::StyledPanel</enum>
+     </property>
+     <property name="frameShadow">
+      <enum>QFrame::Shadow::Raised</enum>
+     </property>
+     <widget class="QLabel" name="LiftAngleResultLabel">
+      <property name="geometry">
+       <rect>
+        <x>40</x>
+        <y>6</y>
+        <width>138</width>
+        <height>22</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">font-size: 11pt; font-weight: 650;</string>
+      </property>
+      <property name="text">
+       <string>Lift Angle</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+      </property>
+     </widget>
+     <widget class="QLabel" name="LiftAngleValueLabel">
+      <property name="geometry">
+       <rect>
+        <x>10</x>
+        <y>30</y>
+        <width>168</width>
+        <height>34</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QLabel#LiftAngleValueLabel { font-size: 19pt; font-weight: 800; }</string>
+      </property>
+      <property name="text">
+       <string>52°</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+      </property>
+     </widget>
+     <widget class="QLabel" name="LiftAngleIconLabel">
+      <property name="geometry">
+       <rect>
+        <x>10</x>
+        <y>5</y>
+        <width>22</width>
+        <height>22</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignmentFlag::AlignCenter</set>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QFrame" name="BrandFrame">
+     <property name="geometry">
+      <rect>
+       <x>8</x>
+       <y>8</y>
+       <width>268</width>
+       <height>66</height>
+      </rect>
+     </property>
+     <property name="frameShape">
+      <enum>QFrame::Shape::StyledPanel</enum>
+     </property>
+     <property name="frameShadow">
+      <enum>QFrame::Shadow::Raised</enum>
+     </property>
+     <widget class="QLabel" name="BrandLogoLabel">
+      <property name="geometry">
+       <rect>
+        <x>10</x>
+        <y>7</y>
+        <width>50</width>
+        <height>50</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignmentFlag::AlignCenter</set>
+      </property>
+     </widget>
+     <widget class="QLabel" name="BeatLedLabel">
+      <property name="geometry">
+       <rect>
+        <x>8</x>
+        <y>49</y>
+        <width>9</width>
+        <height>9</height>
+       </rect>
+      </property>
+      <property name="toolTip">
+       <string>Flashes for each accepted A event</string>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QLabel#BeatLedLabel { background-color: rgb(7, 32, 18); border: 1px solid rgb(21, 70, 40); border-radius: 4px; }</string>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
+     <widget class="QLabel" name="BrandNameLabel">
+      <property name="geometry">
+       <rect>
+        <x>70</x>
+        <y>7</y>
+        <width>151</width>
+        <height>24</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QLabel#BrandNameLabel { font-size: 15pt; font-weight: 600; }</string>
+      </property>
+      <property name="text">
+       <string>ChronoPulse</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+      </property>
+     </widget>
+     <widget class="QLabel" name="MeasurementTimerValueLabel">
+      <property name="geometry">
+       <rect>
+        <x>188</x>
+        <y>7</y>
+        <width>70</width>
+        <height>24</height>
+       </rect>
+      </property>
+      <property name="visible">
+       <bool>false</bool>
+      </property>
+      <property name="styleSheet">
+       <string>font-size: 10pt; font-weight: 800;</string>
+      </property>
+      <property name="text">
+       <string>00:00</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignmentFlag::AlignCenter</set>
+      </property>
+     </widget>
+     <widget class="QSlider" name="QuickMicrophoneGainSlider">
+      <property name="geometry">
+       <rect>
+        <x>70</x>
+        <y>7</y>
+        <width>188</width>
+        <height>24</height>
+       </rect>
+      </property>
+      <property name="visible">
+       <bool>false</bool>
+      </property>
+      <property name="toolTip">
+       <string>Microphone Gain — release the slider to close</string>
+      </property>
+      <property name="minimum">
+       <number>0</number>
+      </property>
+      <property name="maximum">
+       <number>1000</number>
+      </property>
+      <property name="value">
+       <number>100</number>
+      </property>
+      <property name="tracking">
+       <bool>true</bool>
+      </property>
+      <property name="orientation">
+       <enum>Qt::Orientation::Horizontal</enum>
+      </property>
+     </widget>
+     <widget class="QLabel" name="BrandWaveformLabel">
+      <property name="geometry">
+       <rect>
+        <x>70</x>
+        <y>32</y>
+        <width>176</width>
+        <height>12</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+      </property>
+     </widget>
+     <widget class="QLabel" name="ModeLiveStatusLabel">
+      <property name="geometry">
+       <rect>
+        <x>70</x>
+        <y>48</y>
+        <width>48</width>
+        <height>14</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QLabel#ModeLiveStatusLabel { font-size: 7pt; font-weight: 700; }</string>
+      </property>
+      <property name="text">
+       <string>LIVE</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignmentFlag::AlignCenter</set>
+      </property>
+     </widget>
+     <widget class="QLabel" name="ModePlaybackStatusLabel">
+      <property name="geometry">
+       <rect>
+        <x>124</x>
+        <y>48</y>
+        <width>64</width>
+        <height>14</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QLabel#ModePlaybackStatusLabel { font-size: 7pt; font-weight: 700; }</string>
+      </property>
+      <property name="text">
+       <string>PLAYBACK</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignmentFlag::AlignCenter</set>
+      </property>
+     </widget>
+     <widget class="QLabel" name="ModeSimulationStatusLabel">
+      <property name="geometry">
+       <rect>
+        <x>194</x>
+        <y>48</y>
+        <width>54</width>
+        <height>14</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QLabel#ModeSimulationStatusLabel { font-size: 7pt; font-weight: 700; }</string>
+      </property>
+      <property name="text">
+       <string>SIM</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignmentFlag::AlignCenter</set>
+      </property>
+     </widget>
+    </widget>
+   </widget>
+   <widget class="QTabWidget" name="GraphicsTabWidget">
+    <property name="geometry">
+     <rect>
+      <x>8</x>
+      <y>98</y>
+      <width>1188</width>
+      <height>612</height>
+     </rect>
+    </property>
+    <property name="currentIndex">
+     <number>1</number>
+    </property>
+    <widget class="QWidget" name="SettingsWorkspaceTab">
+     <attribute name="title">
+      <string>Settings / Advanced</string>
+     </attribute>
+     <widget class="QLabel" name="SettingsWorkspaceTitleLabel">
+      <property name="geometry">
+       <rect>
+        <x>14</x>
+        <y>8</y>
+        <width>480</width>
+        <height>24</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string>font-size: 11pt; font-weight: 800;</string>
+      </property>
+      <property name="text">
+       <string>Settings / Advanced</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+      </property>
+     </widget>
+     <widget class="QTabWidget" name="SetupTabWidget">
+      <property name="geometry">
+       <rect>
+        <x>12</x>
+        <y>42</y>
+        <width>1118</width>
+        <height>520</height>
+       </rect>
+      </property>
+      <property name="currentIndex">
+       <number>0</number>
+      </property>
+      <widget class="QWidget" name="LiveControlTab">
+       <attribute name="title">
+        <string>Live Control</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="liveControlOuterLayout">
+        <property name="spacing">
+         <number>0</number>
+        </property>
+        <property name="leftMargin">
+         <number>12</number>
+        </property>
+        <property name="topMargin">
+         <number>12</number>
+        </property>
+        <property name="rightMargin">
+         <number>12</number>
+        </property>
+        <property name="bottomMargin">
+         <number>12</number>
+        </property>
+        <item>
+         <widget class="QTabWidget" name="LiveControlSubTabWidget">
+          <widget class="QWidget" name="LiveControlSetupPage">
+           <attribute name="title">
+            <string>Live Setup</string>
+           </attribute>
+           <layout class="QVBoxLayout" name="liveSetupPageLayout">
+            <property name="spacing">
+             <number>12</number>
+            </property>
+            <property name="leftMargin">
+             <number>12</number>
+            </property>
+            <property name="topMargin">
+             <number>16</number>
+            </property>
+            <property name="rightMargin">
+             <number>12</number>
+            </property>
+            <property name="bottomMargin">
+             <number>12</number>
+            </property>
+            <item alignment="Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop">
+             <widget class="QFrame" name="RunFrame">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>0</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>16777215</width>
+                <height>16777215</height>
+               </size>
+              </property>
+              <property name="frameShape">
+               <enum>QFrame::Shape::StyledPanel</enum>
+              </property>
+              <property name="frameShadow">
+               <enum>QFrame::Shadow::Raised</enum>
+              </property>
+              <layout class="QVBoxLayout" name="runFrameLayout">
+               <property name="spacing">
+                <number>12</number>
+               </property>
+               <property name="leftMargin">
+                <number>18</number>
+               </property>
+               <property name="topMargin">
+                <number>12</number>
+               </property>
+               <property name="rightMargin">
+                <number>18</number>
+               </property>
+               <property name="bottomMargin">
+                <number>16</number>
+               </property>
+               <item>
+                <widget class="QLabel" name="RunFrameTitleLabel">
+                 <property name="styleSheet">
+                  <string>font-size: 11pt; font-weight: 800;</string>
+                 </property>
+                 <property name="text">
+                  <string>Live Control</string>
+                 </property>
+                 <property name="alignment">
+                  <set>Qt::AlignmentFlag::AlignCenter</set>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <layout class="QGridLayout" name="runGridLayout" columnstretch="0,1">
+                 <property name="horizontalSpacing">
+                  <number>14</number>
+                 </property>
+                 <property name="verticalSpacing">
+                  <number>12</number>
+                 </property>
+                 <item row="0" column="0">
+                  <widget class="QLabel" name="ModeLabel">
+                   <property name="font">
+                    <font>
+                     <bold>true</bold>
+                    </font>
+                   </property>
+                   <property name="text">
+                    <string>Mode</string>
+                   </property>
+                   <property name="alignment">
+                    <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="0" column="1">
+                  <widget class="QComboBox" name="ModeComboBox"/>
+                 </item>
+                 <item row="1" column="1">
+                  <widget class="QCheckBox" name="RecordCheckBox">
+                   <property name="text">
+                    <string>Record</string>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+               <item>
+                <spacer name="runFrameSpacer">
+                 <property name="orientation">
+                  <enum>Qt::Orientation::Vertical</enum>
+                 </property>
+                 <property name="sizeType">
+                  <enum>QSizePolicy::Policy::Expanding</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
+                  <size>
+                   <width>20</width>
+                   <height>20</height>
+                  </size>
+                 </property>
+                </spacer>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <spacer name="liveSetupPageSpacer">
+              <property name="orientation">
+               <enum>Qt::Orientation::Vertical</enum>
+              </property>
+              <property name="sizeType">
+               <enum>QSizePolicy::Policy::Expanding</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>40</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </widget>
+          <widget class="PlaybackCalibrationWidget" name="PlaybackCalibrationPage">
+           <attribute name="title">
+            <string>Playback Calibration</string>
+           </attribute>
+          </widget>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="WatchSettingsTab">
+       <attribute name="title">
+        <string>Watch Settings</string>
+       </attribute>
+       <widget class="QFrame" name="WatchFrame">
+        <property name="geometry">
+         <rect>
+          <x>24</x>
+          <y>28</y>
+          <width>520</width>
+          <height>180</height>
+         </rect>
+        </property>
+        <property name="frameShape">
+         <enum>QFrame::Shape::StyledPanel</enum>
+        </property>
+        <property name="frameShadow">
+         <enum>QFrame::Shadow::Raised</enum>
+        </property>
+        <widget class="QLabel" name="WatchFrameTitleLabel">
+         <property name="geometry">
+          <rect>
+           <x>14</x>
+           <y>10</y>
+           <width>490</width>
+           <height>24</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string>font-size: 11pt; font-weight: 800;</string>
+         </property>
+         <property name="text">
+          <string>Watch Settings</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignCenter</set>
+         </property>
+        </widget>
+        <widget class="QLabel" name="WatchBphLabel">
+         <property name="geometry">
+          <rect>
+           <x>24</x>
+           <y>52</y>
+           <width>130</width>
+           <height>26</height>
+          </rect>
+         </property>
+         <property name="font">
+          <font>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="text">
+          <string>BPH</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+         </property>
+        </widget>
+        <widget class="LimitedPopupComboBox" name="BPHComboBox">
+         <property name="geometry">
+          <rect>
+           <x>180</x>
+           <y>52</y>
+           <width>190</width>
+           <height>28</height>
+          </rect>
+         </property>
+        </widget>
+        <widget class="QLabel" name="LiftAngleLabel">
+         <property name="geometry">
+          <rect>
+           <x>24</x>
+           <y>92</y>
+           <width>130</width>
+           <height>26</height>
+          </rect>
+         </property>
+         <property name="font">
+          <font>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="text">
+          <string>Lift Angle</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+         </property>
+        </widget>
+        <widget class="QSpinBox" name="LiftAngleSpinBox">
+         <property name="geometry">
+          <rect>
+           <x>180</x>
+           <y>92</y>
+           <width>100</width>
+           <height>28</height>
+          </rect>
+         </property>
+         <property name="suffix">
+          <string>°</string>
+         </property>
+         <property name="minimum">
+          <number>1</number>
+         </property>
+         <property name="maximum">
+          <number>90</number>
+         </property>
+         <property name="value">
+          <number>52</number>
+         </property>
+        </widget>
+       </widget>
+      </widget>
+      <widget class="QWidget" name="AnalysisSetupTab">
+       <attribute name="title">
+        <string>Analysis</string>
+       </attribute>
+       <widget class="QFrame" name="AnalysisFrame">
+        <property name="geometry">
+         <rect>
+          <x>24</x>
+          <y>28</y>
+          <width>660</width>
+          <height>270</height>
+         </rect>
+        </property>
+        <property name="frameShape">
+         <enum>QFrame::Shape::StyledPanel</enum>
+        </property>
+        <property name="frameShadow">
+         <enum>QFrame::Shadow::Raised</enum>
+        </property>
+        <widget class="QLabel" name="AnalysisFrameTitleLabel">
+         <property name="geometry">
+          <rect>
+           <x>14</x>
+           <y>10</y>
+           <width>630</width>
+           <height>24</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string>font-size: 11pt; font-weight: 800;</string>
+         </property>
+         <property name="text">
+          <string>Analysis Parameters</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignCenter</set>
+         </property>
+        </widget>
+        <widget class="QLabel" name="IntegrationTimeLabel">
+         <property name="geometry">
+          <rect>
+           <x>24</x>
+           <y>54</y>
+           <width>250</width>
+           <height>26</height>
+          </rect>
+         </property>
+         <property name="font">
+          <font>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="text">
+          <string>Integration Time</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+         </property>
+        </widget>
+        <widget class="QComboBox" name="IntegrationTimeComboBox">
+         <property name="geometry">
+          <rect>
+           <x>300</x>
+           <y>54</y>
+           <width>180</width>
+           <height>28</height>
+          </rect>
+         </property>
+        </widget>
+        <widget class="QLabel" name="HorizontalStabilizationTimeLabel">
+         <property name="geometry">
+          <rect>
+           <x>24</x>
+           <y>94</y>
+           <width>250</width>
+           <height>26</height>
+          </rect>
+         </property>
+         <property name="font">
+          <font>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="toolTip">
+          <string>Live measurements only. Used for DU and DD; no selected position means 0 s.</string>
+         </property>
+         <property name="text">
+          <string>Horizontal Stabilization Time</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+         </property>
+        </widget>
+        <widget class="QComboBox" name="HorizontalStabilizationTimeComboBox">
+         <property name="geometry">
+          <rect>
+           <x>300</x>
+           <y>94</y>
+           <width>180</width>
+           <height>28</height>
+          </rect>
+         </property>
+         <property name="toolTip">
+          <string>Live measurements only. Used for DU and DD; no selected position means 0 s.</string>
+         </property>
+        </widget>
+        <widget class="QLabel" name="VerticalStabilizationTimeLabel">
+         <property name="geometry">
+          <rect>
+           <x>24</x>
+           <y>134</y>
+           <width>250</width>
+           <height>26</height>
+          </rect>
+         </property>
+         <property name="font">
+          <font>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="toolTip">
+          <string>Live measurements only. Used for CL, CD-, CD, CD+, CR, CU+, CU and CU-; no selected position means 0 s.</string>
+         </property>
+         <property name="text">
+          <string>Vertical Stabilization Time</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+         </property>
+        </widget>
+        <widget class="QComboBox" name="VerticalStabilizationTimeComboBox">
+         <property name="geometry">
+          <rect>
+           <x>300</x>
+           <y>134</y>
+           <width>180</width>
+           <height>28</height>
+          </rect>
+         </property>
+         <property name="toolTip">
+          <string>Live measurements only. Used for CL, CD-, CD, CD+, CR, CU+, CU and CU-; no selected position means 0 s.</string>
+         </property>
+        </widget>
+        <widget class="QLabel" name="OverallMeasurementTimeLabel">
+         <property name="geometry">
+          <rect>
+           <x>24</x>
+           <y>174</y>
+           <width>250</width>
+           <height>26</height>
+          </rect>
+         </property>
+         <property name="font">
+          <font>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="toolTip">
+          <string>Applies to Live, Playback and Simulation. Measurement stops automatically when this time elapses after any Live stabilization.</string>
+         </property>
+         <property name="text">
+          <string>Overall Measurement Time</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+         </property>
+        </widget>
+        <widget class="QComboBox" name="OverallMeasurementTimeComboBox">
+         <property name="geometry">
+          <rect>
+           <x>300</x>
+           <y>174</y>
+           <width>180</width>
+           <height>28</height>
+          </rect>
+         </property>
+         <property name="toolTip">
+          <string>Applies to Live, Playback and Simulation. Measurement stops automatically when this time elapses after any Live stabilization.</string>
+         </property>
+        </widget>
+        <widget class="QPushButton" name="RestoreAnalysisDefaultsPushButton">
+         <property name="geometry">
+          <rect>
+           <x>300</x>
+           <y>222</y>
+           <width>180</width>
+           <height>32</height>
+          </rect>
+         </property>
+         <property name="toolTip">
+          <string>Restore this tab's defaults: 20 s integration, 4 s horizontal and vertical stabilization, and 10 min measurement time. Available while stopped.</string>
+         </property>
+         <property name="text">
+          <string>Restore Defaults</string>
+         </property>
+         <property name="autoDefault">
+          <bool>false</bool>
+         </property>
+        </widget>
+       </widget>
+      </widget>
+      <widget class="QWidget" name="SimulationSetupTab">
+       <attribute name="title">
+        <string>Simulation</string>
+       </attribute>
+       <widget class="QFrame" name="SimFrame">
+        <property name="geometry">
+         <rect>
+          <x>24</x>
+          <y>28</y>
+          <width>560</width>
+          <height>330</height>
+         </rect>
+        </property>
+        <property name="frameShape">
+         <enum>QFrame::Shape::StyledPanel</enum>
+        </property>
+        <property name="frameShadow">
+         <enum>QFrame::Shadow::Raised</enum>
+        </property>
+        <widget class="QLabel" name="SimFrameTitleLabel">
+         <property name="geometry">
+          <rect>
+           <x>14</x>
+           <y>10</y>
+           <width>530</width>
+           <height>24</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string>font-size: 11pt; font-weight: 800;</string>
+         </property>
+         <property name="text">
+          <string>Simulation Parameters</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignCenter</set>
+         </property>
+        </widget>
+        <widget class="QLabel" name="SimBphLabel">
+         <property name="geometry">
+          <rect>
+           <x>24</x>
+           <y>88</y>
+           <width>150</width>
+           <height>26</height>
+          </rect>
+         </property>
+         <property name="font">
+          <font>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="text">
+          <string>Sim BPH</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+         </property>
+        </widget>
+        <widget class="LimitedPopupComboBox" name="SimBPHComboBox">
+         <property name="geometry">
+          <rect>
+           <x>210</x>
+           <y>88</y>
+           <width>150</width>
+           <height>28</height>
+          </rect>
+         </property>
+        </widget>
+        <widget class="QLabel" name="SimErrorRateLabel">
+         <property name="geometry">
+          <rect>
+           <x>24</x>
+           <y>126</y>
+           <width>150</width>
+           <height>26</height>
+          </rect>
+         </property>
+         <property name="font">
+          <font>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="text">
+          <string>Error Rate</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+         </property>
+        </widget>
+        <widget class="QSpinBox" name="SimErrorRateSpinBox">
+         <property name="geometry">
+          <rect>
+           <x>210</x>
+           <y>126</y>
+           <width>150</width>
+           <height>28</height>
+          </rect>
+         </property>
+         <property name="suffix">
+          <string> s/d</string>
+         </property>
+         <property name="minimum">
+          <number>-999</number>
+         </property>
+         <property name="maximum">
+          <number>999</number>
+         </property>
+         <property name="value">
+          <number>3</number>
+         </property>
+        </widget>
+        <widget class="QLabel" name="SimAmpLabel">
+         <property name="geometry">
+          <rect>
+           <x>24</x>
+           <y>164</y>
+           <width>150</width>
+           <height>26</height>
+          </rect>
+         </property>
+         <property name="font">
+          <font>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="text">
+          <string>Amplitude</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+         </property>
+        </widget>
+        <widget class="QSpinBox" name="SimAmplitudeSpinBox">
+         <property name="geometry">
+          <rect>
+           <x>210</x>
+           <y>164</y>
+           <width>150</width>
+           <height>28</height>
+          </rect>
+         </property>
+         <property name="suffix">
+          <string>°</string>
+         </property>
+         <property name="minimum">
+          <number>1</number>
+         </property>
+         <property name="maximum">
+          <number>330</number>
+         </property>
+         <property name="value">
+          <number>270</number>
+         </property>
+        </widget>
+        <widget class="QLabel" name="SimBeatErrorLabel">
+         <property name="geometry">
+          <rect>
+           <x>24</x>
+           <y>202</y>
+           <width>150</width>
+           <height>26</height>
+          </rect>
+         </property>
+         <property name="font">
+          <font>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="text">
+          <string>Beat Error</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+         </property>
+        </widget>
+        <widget class="QDoubleSpinBox" name="SimBeatErrorSpinBox">
+         <property name="geometry">
+          <rect>
+           <x>210</x>
+           <y>202</y>
+           <width>150</width>
+           <height>28</height>
+          </rect>
+         </property>
+         <property name="suffix">
+          <string> ms</string>
+         </property>
+         <property name="decimals">
+          <number>1</number>
+         </property>
+         <property name="minimum">
+          <double>-9.900000000000000</double>
+         </property>
+         <property name="maximum">
+          <double>9.900000000000000</double>
+         </property>
+         <property name="singleStep">
+          <double>1.000000000000000</double>
+         </property>
+         <property name="value">
+          <double>0.500000000000000</double>
+         </property>
+        </widget>
+        <widget class="QLabel" name="SimArchetypeLabel">
+         <property name="geometry">
+          <rect>
+           <x>24</x>
+           <y>240</y>
+           <width>180</width>
+           <height>22</height>
+          </rect>
+         </property>
+         <property name="font">
+          <font>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="text">
+          <string>Movement Archetype</string>
+         </property>
+        </widget>
+        <widget class="QComboBox" name="SimArchetypeComboBox">
+         <property name="geometry">
+          <rect>
+           <x>210</x>
+           <y>240</y>
+           <width>220</width>
+           <height>28</height>
+          </rect>
+         </property>
+         <property name="toolTip">
+          <string>Select the movement archetype the simulator should mimic. Each archetype primes per-shock amplitudes, frequencies, ringdown taus, and case-resonance parameters calibrated from real recordings. BPH, sample rate, beat error, watch amplitude, lift angle, and rate error from the other controls override the archetype defaults.</string>
+         </property>
+        </widget>
+        <widget class="QLabel" name="SimSampleRateLabel">
+         <property name="geometry">
+          <rect>
+           <x>24</x>
+           <y>50</y>
+           <width>150</width>
+           <height>26</height>
+          </rect>
+         </property>
+         <property name="font">
+          <font>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="text">
+          <string>Sim Sample Rate</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+         </property>
+        </widget>
+        <widget class="QComboBox" name="SimSampleRatesComboBox">
+         <property name="geometry">
+          <rect>
+           <x>210</x>
+           <y>50</y>
+           <width>150</width>
+           <height>28</height>
+          </rect>
+         </property>
+        </widget>
+        <widget class="QPushButton" name="RestoreSimulationDefaultsPushButton">
+         <property name="geometry">
+          <rect>
+           <x>210</x>
+           <y>282</y>
+           <width>180</width>
+           <height>32</height>
+          </rect>
+         </property>
+         <property name="toolTip">
+          <string>Restore this tab's defaults: 48,000 Hz, 28,800 BPH, +3 s/d rate, 270° amplitude, 0.5 ms beat error, and Realistic (generic) movement. Available while stopped.</string>
+         </property>
+         <property name="text">
+          <string>Restore Defaults</string>
+         </property>
+         <property name="autoDefault">
+          <bool>false</bool>
+         </property>
+        </widget>
+       </widget>
+      </widget>
+      <widget class="QWidget" name="InputSetupTab">
+       <attribute name="title">
+        <string>Input Device</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="inputDeviceOuterLayout">
+        <property name="spacing">
+         <number>0</number>
+        </property>
+        <property name="leftMargin">
+         <number>12</number>
+        </property>
+        <property name="topMargin">
+         <number>12</number>
+        </property>
+        <property name="rightMargin">
+         <number>12</number>
+        </property>
+        <property name="bottomMargin">
+         <number>12</number>
+        </property>
+        <item>
+         <widget class="QTabWidget" name="InputDeviceSubTabWidget">
+          <widget class="QWidget" name="InputDeviceInputSetupPage">
+           <attribute name="title">
+            <string>Input Setup</string>
+           </attribute>
+           <layout class="QHBoxLayout" name="inputSetupPageLayout">
+            <property name="spacing">
+             <number>12</number>
+            </property>
+            <property name="leftMargin">
+             <number>12</number>
+            </property>
+            <property name="topMargin">
+             <number>16</number>
+            </property>
+            <property name="rightMargin">
+             <number>12</number>
+            </property>
+            <property name="bottomMargin">
+             <number>12</number>
+            </property>
+            <item>
+             <widget class="QFrame" name="InputSetupFrame">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>0</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>16777215</width>
+                <height>16777215</height>
+               </size>
+              </property>
+              <property name="frameShape">
+               <enum>QFrame::Shape::StyledPanel</enum>
+              </property>
+              <property name="frameShadow">
+               <enum>QFrame::Shadow::Raised</enum>
+              </property>
+              <layout class="QVBoxLayout" name="inputSetupFrameLayout">
+               <property name="spacing">
+                <number>12</number>
+               </property>
+               <property name="leftMargin">
+                <number>18</number>
+               </property>
+               <property name="topMargin">
+                <number>12</number>
+               </property>
+               <property name="rightMargin">
+                <number>18</number>
+               </property>
+               <property name="bottomMargin">
+                <number>16</number>
+               </property>
+               <item>
+                <widget class="QLabel" name="InputSetupFrameTitleLabel">
+                 <property name="styleSheet">
+                  <string>font-size: 11pt; font-weight: 800;</string>
+                 </property>
+                 <property name="text">
+                  <string>Input Setup</string>
+                 </property>
+                 <property name="alignment">
+                  <set>Qt::AlignmentFlag::AlignCenter</set>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <layout class="QGridLayout" name="inputSetupGridLayout" columnstretch="0,1,0">
+                 <property name="horizontalSpacing">
+                  <number>12</number>
+                 </property>
+                 <property name="verticalSpacing">
+                  <number>18</number>
+                 </property>
+                 <item row="0" column="0">
+                  <widget class="QLabel" name="InputDeviceLabel">
+                   <property name="font">
+                    <font>
+                     <bold>true</bold>
+                    </font>
+                   </property>
+                   <property name="text">
+                    <string>Input Device</string>
+                   </property>
+                   <property name="alignment">
+                    <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="0" column="1">
+                  <widget class="QComboBox" name="InputDeviceComboBox"/>
+                 </item>
+                 <item row="0" column="2">
+                  <widget class="QPushButton" name="RescanPushButton">
+                   <property name="text">
+                    <string>Rescan</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="1" column="0">
+                  <widget class="QLabel" name="SampleRateLabel">
+                   <property name="font">
+                    <font>
+                     <bold>true</bold>
+                    </font>
+                   </property>
+                   <property name="text">
+                    <string>Sample Rate</string>
+                   </property>
+                   <property name="alignment">
+                    <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="1" column="1">
+                  <widget class="QComboBox" name="SampleRatesComboBox"/>
+                 </item>
+                 <item row="1" column="2">
+                  <widget class="QPushButton" name="ResetGainDefaultsPushButton">
+                   <property name="toolTip">
+                    <string>Restore the stream and microphone gains to their ChronoPulse defaults.</string>
+                   </property>
+                   <property name="text">
+                    <string>Reset Defaults</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="2" column="0">
+                  <widget class="QLabel" name="StreamGainLabel">
+                   <property name="font">
+                    <font>
+                     <bold>true</bold>
+                    </font>
+                   </property>
+                   <property name="text">
+                    <string>Stream Gain (fine)</string>
+                   </property>
+                   <property name="alignment">
+                    <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="2" column="1">
+                  <widget class="QSlider" name="StreamGainHorizontalSlider">
+                   <property name="minimumSize">
+                    <size>
+                     <width>0</width>
+                     <height>36</height>
+                    </size>
+                   </property>
+                   <property name="minimum">
+                    <number>0</number>
+                   </property>
+                   <property name="maximum">
+                    <number>1000</number>
+                   </property>
+                   <property name="value">
+                    <number>100</number>
+                   </property>
+                   <property name="orientation">
+                    <enum>Qt::Orientation::Horizontal</enum>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="2" column="2">
+                  <widget class="QLabel" name="StreamGainValueLabel">
+                   <property name="font">
+                    <font>
+                     <bold>true</bold>
+                    </font>
+                   </property>
+                   <property name="toolTip">
+                    <string>Current stream gain as a percentage of the available software range.</string>
+                   </property>
+                   <property name="text">
+                    <string>0.0%</string>
+                   </property>
+                   <property name="alignment">
+                    <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="3" column="0">
+                  <widget class="QLabel" name="MicrophoneGainLabel">
+                   <property name="font">
+                    <font>
+                     <bold>true</bold>
+                    </font>
+                   </property>
+                   <property name="text">
+                    <string>Microphone Gain</string>
+                   </property>
+                   <property name="alignment">
+                    <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="3" column="1">
+                  <widget class="QSlider" name="MicrophoneGainHorizontalSlider">
+                   <property name="minimumSize">
+                    <size>
+                     <width>0</width>
+                     <height>36</height>
+                    </size>
+                   </property>
+                   <property name="minimum">
+                    <number>0</number>
+                   </property>
+                   <property name="maximum">
+                    <number>1000</number>
+                   </property>
+                   <property name="value">
+                    <number>100</number>
+                   </property>
+                   <property name="orientation">
+                    <enum>Qt::Orientation::Horizontal</enum>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="3" column="2">
+                  <widget class="QLabel" name="MicrophoneGainValueLabel">
+                   <property name="font">
+                    <font>
+                     <bold>true</bold>
+                    </font>
+                   </property>
+                   <property name="toolTip">
+                    <string>Current operating-system microphone gain. N/A means the selected device exposes no gain control.</string>
+                   </property>
+                   <property name="text">
+                    <string>0.0%</string>
+                   </property>
+                   <property name="alignment">
+                    <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+               <item>
+                <layout class="QHBoxLayout" name="inputOptionsLayout">
+                 <property name="spacing">
+                  <number>12</number>
+                 </property>
+                 <item>
+                  <widget class="QCheckBox" name="MicrophoneAgcCheckBox">
+                   <property name="font">
+                    <font>
+                     <bold>true</bold>
+                    </font>
+                   </property>
+                   <property name="text">
+                    <string>AGC</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QCheckBox" name="MicrophoneEnhancementsCheckBox">
+                   <property name="font">
+                    <font>
+                     <bold>true</bold>
+                    </font>
+                   </property>
+                   <property name="text">
+                    <string>Enhancement</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QLabel" name="MicrophoneEnhancementsModeLabel">
+                   <property name="font">
+                    <font>
+                     <bold>true</bold>
+                    </font>
+                   </property>
+                   <property name="text">
+                    <string>Audio enhancements</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QComboBox" name="MicrophoneEnhancementsModeComboBox">
+                   <property name="currentIndex">
+                    <number>0</number>
+                   </property>
+                   <item>
+                    <property name="text">
+                     <string>Off</string>
+                    </property>
+                   </item>
+                   <item>
+                    <property name="text">
+                     <string>Use Windows device effects</string>
+                    </property>
+                   </item>
+                  </widget>
+                 </item>
+                 <item>
+                  <spacer name="inputOptionsSpacer">
+                   <property name="orientation">
+                    <enum>Qt::Orientation::Horizontal</enum>
+                   </property>
+                   <property name="sizeType">
+                    <enum>QSizePolicy::Policy::Expanding</enum>
+                   </property>
+                   <property name="sizeHint" stdset="0">
+                    <size>
+                     <width>40</width>
+                     <height>20</height>
+                    </size>
+                   </property>
+                  </spacer>
+                 </item>
+                </layout>
+               </item>
+               <item>
+                <spacer name="inputSetupFrameSpacer">
+                 <property name="orientation">
+                  <enum>Qt::Orientation::Vertical</enum>
+                 </property>
+                 <property name="sizeType">
+                  <enum>QSizePolicy::Policy::Expanding</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
+                  <size>
+                   <width>20</width>
+                   <height>20</height>
+                  </size>
+                 </property>
+                </spacer>
+               </item>
+              </layout>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+          <widget class="AudioCalibrationWidget" name="AudioClockCalibrationPage">
+           <attribute name="title">
+            <string>Calibration</string>
+           </attribute>
+          </widget>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="MonitorSetupTab">
+       <attribute name="title">
+        <string>Monitor</string>
+       </attribute>
+       <widget class="QFrame" name="MonitorSetupFrame">
+        <property name="geometry">
+         <rect>
+          <x>24</x>
+          <y>28</y>
+          <width>600</width>
+          <height>270</height>
+         </rect>
+        </property>
+        <property name="frameShape">
+         <enum>QFrame::Shape::StyledPanel</enum>
+        </property>
+        <property name="frameShadow">
+         <enum>QFrame::Shadow::Raised</enum>
+        </property>
+        <widget class="QLabel" name="MonitorSetupFrameTitleLabel">
+         <property name="geometry">
+          <rect>
+           <x>14</x>
+           <y>10</y>
+           <width>570</width>
+           <height>24</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string>font-size: 11pt; font-weight: 800;</string>
+         </property>
+         <property name="text">
+          <string>Audio Output</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignCenter</set>
+         </property>
+        </widget>
+        <widget class="QLabel" name="OutputModeLabel">
+         <property name="geometry">
+          <rect>
+           <x>24</x>
+           <y>54</y>
+           <width>130</width>
+           <height>26</height>
+          </rect>
+         </property>
+         <property name="font">
+          <font>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="text">
+          <string>Output Mode</string>
+         </property>
+        </widget>
+        <widget class="QComboBox" name="MonitorModeComboBox">
+         <property name="geometry">
+          <rect>
+           <x>180</x>
+           <y>54</y>
+           <width>365</width>
+           <height>28</height>
+          </rect>
+         </property>
+         <property name="toolTip">
+          <string>None disables audible output. Monitor plays the analyzed source audio. Beat Tone plays a short tone for each accepted A event. The mode always starts as None.</string>
+         </property>
+         <item>
+          <property name="text">
+           <string>None</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>Monitor</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>Beat Tone</string>
+          </property>
+         </item>
+        </widget>
+        <widget class="QLabel" name="OutputDeviceLabel">
+         <property name="geometry">
+          <rect>
+           <x>24</x>
+           <y>96</y>
+           <width>130</width>
+           <height>26</height>
+          </rect>
+         </property>
+         <property name="font">
+          <font>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="text">
+          <string>Output Device</string>
+         </property>
+        </widget>
+        <widget class="QComboBox" name="OutputDeviceComboBox">
+         <property name="geometry">
+          <rect>
+           <x>180</x>
+           <y>96</y>
+           <width>365</width>
+           <height>28</height>
+          </rect>
+         </property>
+        </widget>
+        <widget class="QLabel" name="OutputGainLabel">
+         <property name="geometry">
+          <rect>
+           <x>24</x>
+           <y>138</y>
+           <width>130</width>
+           <height>26</height>
+          </rect>
+         </property>
+         <property name="font">
+          <font>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="text">
+          <string>Output Gain</string>
+         </property>
+        </widget>
+        <widget class="QSlider" name="OutputGainHorizontalSlider">
+         <property name="geometry">
+          <rect>
+           <x>180</x>
+           <y>138</y>
+           <width>260</width>
+           <height>26</height>
+          </rect>
+         </property>
+         <property name="minimum">
+          <number>0</number>
+         </property>
+         <property name="maximum">
+          <number>1000</number>
+         </property>
+         <property name="value">
+          <number>200</number>
+         </property>
+         <property name="orientation">
+          <enum>Qt::Orientation::Horizontal</enum>
+         </property>
+        </widget>
+        <widget class="QLabel" name="OutputGainValueLabel">
+         <property name="geometry">
+          <rect>
+           <x>450</x>
+           <y>138</y>
+           <width>80</width>
+           <height>26</height>
+          </rect>
+         </property>
+         <property name="font">
+          <font>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="text">
+          <string>20.0%</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+         </property>
+        </widget>
+        <widget class="QLabel" name="MonitorInterferenceWarningLabel">
+         <property name="geometry">
+          <rect>
+           <x>24</x>
+           <y>180</y>
+           <width>521</width>
+           <height>66</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string>font-weight: 600;</string>
+         </property>
+         <property name="text">
+          <string>Warning: In Live mode, Monitor or Beat Tone output played through speakers can be picked up by the microphone and cause false detections. Use headphones and keep Output Gain low.</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+         </property>
+         <property name="wordWrap">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </widget>
+      </widget>
+      <widget class="QWidget" name="PositionsSetupTab">
+       <attribute name="title">
+        <string>Positions</string>
+       </attribute>
+       <widget class="QFrame" name="PositionSetupFrame">
+        <property name="geometry">
+         <rect>
+          <x>24</x>
+          <y>28</y>
+          <width>680</width>
+          <height>300</height>
+         </rect>
+        </property>
+        <property name="frameShape">
+         <enum>QFrame::Shape::StyledPanel</enum>
+        </property>
+        <property name="frameShadow">
+         <enum>QFrame::Shadow::Raised</enum>
+        </property>
+        <widget class="QLabel" name="PositionSetupFrameTitleLabel">
+         <property name="geometry">
+          <rect>
+           <x>14</x>
+           <y>10</y>
+           <width>650</width>
+           <height>24</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string>font-size: 11pt; font-weight: 800;</string>
+         </property>
+         <property name="text">
+          <string>Watch Position Settings</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignCenter</set>
+         </property>
+        </widget>
+        <widget class="QLabel" name="PositionSetLabel">
+         <property name="geometry">
+          <rect>
+           <x>24</x>
+           <y>56</y>
+           <width>150</width>
+           <height>26</height>
+          </rect>
+         </property>
+         <property name="font">
+          <font>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="text">
+          <string>Position Set</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+         </property>
+        </widget>
+        <widget class="QComboBox" name="PositionSetComboBox">
+         <property name="geometry">
+          <rect>
+           <x>190</x>
+           <y>56</y>
+           <width>230</width>
+           <height>28</height>
+          </rect>
+         </property>
+         <property name="currentIndex">
+          <number>0</number>
+         </property>
+         <item>
+          <property name="text">
+           <string>3 positions</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>5 positions</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>6 positions</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>10 positions</string>
+          </property>
+         </item>
+        </widget>
+        <widget class="QLabel" name="PositionNomenclatureLabel">
+         <property name="geometry">
+          <rect>
+           <x>24</x>
+           <y>96</y>
+           <width>150</width>
+           <height>26</height>
+          </rect>
+         </property>
+         <property name="font">
+          <font>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="text">
+          <string>Position Labels</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+         </property>
+        </widget>
+        <widget class="QComboBox" name="PositionNomenclatureComboBox">
+         <property name="geometry">
+          <rect>
+           <x>190</x>
+           <y>96</y>
+           <width>230</width>
+           <height>28</height>
+          </rect>
+         </property>
+         <property name="toolTip">
+          <string>Changes the displayed position names and right-side icons only. Stored position identifiers and all calculations remain unchanged.</string>
+         </property>
+         <item>
+          <property name="text">
+           <string>Crown Positions</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>Dial Positions</string>
+          </property>
+         </item>
+        </widget>
+        <widget class="QLabel" name="ThreePositionSetLabel">
+         <property name="geometry">
+          <rect>
+           <x>24</x>
+           <y>140</y>
+           <width>620</width>
+           <height>26</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string>font-size: 9pt;</string>
+         </property>
+         <property name="text">
+          <string>3: DU, CD, CL</string>
+         </property>
+        </widget>
+        <widget class="QLabel" name="FivePositionSetLabel">
+         <property name="geometry">
+          <rect>
+           <x>24</x>
+           <y>170</y>
+           <width>620</width>
+           <height>26</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string>font-size: 9pt;</string>
+         </property>
+         <property name="text">
+          <string>5: DU, DD, CL, CD, CU</string>
+         </property>
+        </widget>
+        <widget class="QLabel" name="ReducedPositionSetLabel">
+         <property name="geometry">
+          <rect>
+           <x>24</x>
+           <y>200</y>
+           <width>620</width>
+           <height>26</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string>font-size: 9pt;</string>
+         </property>
+         <property name="text">
+          <string>6: DU, DD, CL, CD, CR, CU</string>
+         </property>
+        </widget>
+        <widget class="QLabel" name="FullPositionSetLabel">
+         <property name="geometry">
+          <rect>
+           <x>24</x>
+           <y>230</y>
+           <width>620</width>
+           <height>26</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string>font-size: 9pt;</string>
+         </property>
+         <property name="text">
+          <string>10: DU, DD, CL, CD-, CD, CD+, CR, CU+, CU, CU-</string>
+         </property>
+        </widget>
+       </widget>
+      </widget>
+      <widget class="QWidget" name="MiscSetupTab">
+       <attribute name="title">
+        <string>Misc</string>
+       </attribute>
+       <widget class="QFrame" name="MiscFrame">
+        <property name="geometry">
+         <rect>
+          <x>24</x>
+          <y>28</y>
+          <width>560</width>
+          <height>304</height>
+         </rect>
+        </property>
+        <property name="frameShape">
+         <enum>QFrame::Shape::StyledPanel</enum>
+        </property>
+        <property name="frameShadow">
+         <enum>QFrame::Shadow::Raised</enum>
+        </property>
+        <widget class="QLabel" name="MiscLabel">
+         <property name="geometry">
+          <rect>
+           <x>14</x>
+           <y>10</y>
+           <width>530</width>
+           <height>24</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string>font-size: 11pt; font-weight: 800;</string>
+         </property>
+         <property name="text">
+          <string>Misc. Parameters</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignCenter</set>
+         </property>
+        </widget>
+        <widget class="QLabel" name="HighPassLabel">
+         <property name="geometry">
+          <rect>
+           <x>24</x>
+           <y>54</y>
+           <width>160</width>
+           <height>26</height>
+          </rect>
+         </property>
+         <property name="font">
+          <font>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="text">
+          <string>High Pass Cutoff</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+         </property>
+        </widget>
+        <widget class="QLineEdit" name="HighLineEdit">
+         <property name="geometry">
+          <rect>
+           <x>210</x>
+           <y>54</y>
+           <width>100</width>
+           <height>28</height>
+          </rect>
+         </property>
+         <property name="inputMask">
+          <string>99999</string>
+         </property>
+         <property name="text">
+          <string>200</string>
+         </property>
+        </widget>
+        <widget class="QLabel" name="HighPassPresetHintLabel">
+         <property name="geometry">
+          <rect>
+           <x>326</x>
+           <y>54</y>
+           <width>190</width>
+           <height>26</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string>font-size: 9pt;</string>
+         </property>
+         <property name="text">
+          <string>Preset: 200 Hz</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+         </property>
+        </widget>
+        <widget class="QLabel" name="ThemeLabel">
+         <property name="geometry">
+          <rect>
+           <x>24</x>
+           <y>134</y>
+           <width>160</width>
+           <height>28</height>
+          </rect>
+         </property>
+         <property name="font">
+          <font>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="text">
+          <string>Color Theme</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+         </property>
+        </widget>
+        <widget class="QComboBox" name="ThemeComboBox">
+         <property name="geometry">
+          <rect>
+           <x>210</x>
+           <y>134</y>
+           <width>220</width>
+           <height>28</height>
+          </rect>
+         </property>
+         <property name="toolTip">
+          <string>Choose the light/bright or dark ChronoPulse appearance. The selection is saved in the watch database.</string>
+         </property>
+        </widget>
+        <widget class="QCheckBox" name="UseConsetCheckBox">
+         <property name="geometry">
+          <rect>
+           <x>210</x>
+           <y>174</y>
+           <width>361</width>
+           <height>28</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>C Event Use Onset Amplitude (Peak when Unchecked)</string>
+         </property>
+         <property name="checked">
+          <bool>true</bool>
+         </property>
+        </widget>
+        <widget class="QLabel" name="WatchDatabaseLocationLabel">
+         <property name="geometry">
+          <rect>
+           <x>24</x>
+           <y>214</y>
+           <width>160</width>
+           <height>28</height>
+          </rect>
+         </property>
+         <property name="font">
+          <font>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="text">
+          <string>Watch Database</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+         </property>
+        </widget>
+        <widget class="QPushButton" name="ShowDatabaseLocationPushButton">
+         <property name="geometry">
+          <rect>
+           <x>210</x>
+           <y>214</y>
+           <width>220</width>
+           <height>28</height>
+          </rect>
+         </property>
+         <property name="toolTip">
+          <string>Show the full path to the SQLite watch database and optionally open its folder.</string>
+         </property>
+         <property name="text">
+          <string>Show Database Location...</string>
+         </property>
+        </widget>
+        <widget class="QLabel" name="ElectricalNoiseFilterLabel">
+         <property name="geometry">
+          <rect>
+           <x>24</x>
+           <y>94</y>
+           <width>160</width>
+           <height>28</height>
+          </rect>
+         </property>
+         <property name="font">
+          <font>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="text">
+          <string>Noise Rejection</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+         </property>
+        </widget>
+        <widget class="QCheckBox" name="ElectricalNoiseFilterCheckBox">
+         <property name="geometry">
+          <rect>
+           <x>210</x>
+           <y>94</y>
+           <width>326</width>
+           <height>28</height>
+          </rect>
+         </property>
+         <property name="toolTip">
+          <string>Remove the persistent 60 Hz interference family and measured 3, 4, and 6 kHz electronic tones from analysis audio. The saved preference defaults to Off until you enable it. Raw WAV recordings and monitor audio remain unfiltered.</string>
+         </property>
+         <property name="text">
+          <string>Electrical Noise Filter (60 Hz)</string>
+         </property>
+         <property name="checked">
+          <bool>false</bool>
+         </property>
+        </widget>
+        <widget class="QPushButton" name="RestoreMiscDefaultsPushButton">
+         <property name="geometry">
+          <rect>
+           <x>210</x>
+           <y>256</y>
+           <width>180</width>
+           <height>32</height>
+          </rect>
+         </property>
+         <property name="toolTip">
+          <string>Restore this tab's defaults: 200 Hz high-pass cutoff, electrical noise filter off, C-event onset amplitude enabled, and Dark theme. Available while stopped.</string>
+         </property>
+         <property name="text">
+          <string>Restore Defaults</string>
+         </property>
+         <property name="autoDefault">
+          <bool>false</bool>
+         </property>
+        </widget>
+       </widget>
+      </widget>
+      <widget class="QWidget" name="AboutSetupTab">
+       <attribute name="title">
+        <string>About</string>
+       </attribute>
+       <widget class="QFrame" name="AboutFrame">
+        <property name="geometry">
+         <rect>
+          <x>24</x>
+          <y>28</y>
+          <width>680</width>
+          <height>260</height>
+         </rect>
+        </property>
+        <property name="frameShape">
+         <enum>QFrame::Shape::StyledPanel</enum>
+        </property>
+        <property name="frameShadow">
+         <enum>QFrame::Shadow::Raised</enum>
+        </property>
+        <widget class="QLabel" name="AboutTitleLabel">
+         <property name="geometry">
+          <rect>
+           <x>20</x>
+           <y>18</y>
+           <width>640</width>
+           <height>32</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string>font-size: 14pt; font-weight: 800;</string>
+         </property>
+         <property name="text">
+          <string>ChronoPulse</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignCenter</set>
+         </property>
+        </widget>
+        <widget class="QLabel" name="AboutVersionLabel">
+         <property name="geometry">
+          <rect>
+           <x>20</x>
+           <y>52</y>
+           <width>640</width>
+           <height>24</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string>font-size: 10pt; font-weight: 600;</string>
+         </property>
+         <property name="text">
+          <string>Version</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignCenter</set>
+         </property>
+        </widget>
+        <widget class="QLabel" name="AboutDescriptionLabel">
+         <property name="geometry">
+          <rect>
+           <x>40</x>
+           <y>88</y>
+           <width>600</width>
+           <height>42</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>ChronoPulse is a cross-platform mechanical watch analysis application.</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignCenter</set>
+         </property>
+         <property name="wordWrap">
+          <bool>true</bool>
+         </property>
+        </widget>
+        <widget class="QLabel" name="AboutContactPromptLabel">
+         <property name="geometry">
+          <rect>
+           <x>40</x>
+           <y>142</y>
+           <width>600</width>
+           <height>28</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string>font-size: 10pt; font-weight: 700;</string>
+         </property>
+         <property name="text">
+          <string>Submit bug reports or enhancement requests:</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignCenter</set>
+         </property>
+        </widget>
+        <widget class="QLabel" name="AboutContactEmailLabel">
+         <property name="geometry">
+          <rect>
+           <x>40</x>
+           <y>174</y>
+           <width>600</width>
+           <height>32</height>
+          </rect>
+         </property>
+         <property name="cursor">
+          <cursorShape>PointingHandCursor</cursorShape>
+         </property>
+         <property name="styleSheet">
+          <string>font-size: 11pt; font-weight: 700;</string>
+         </property>
+         <property name="text">
+          <string>&lt;a href=&quot;mailto:ChronoPulse1@gmail.com?subject=ChronoPulse%20Bug%20or%20Enhancement%20Request&quot;&gt;ChronoPulse1@gmail.com&lt;/a&gt;</string>
+         </property>
+         <property name="textFormat">
+          <enum>Qt::TextFormat::RichText</enum>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignCenter</set>
+         </property>
+         <property name="openExternalLinks">
+          <bool>true</bool>
+         </property>
+        </widget>
+        <widget class="QLabel" name="AboutContactHintLabel">
+         <property name="geometry">
+          <rect>
+           <x>40</x>
+           <y>210</y>
+           <width>600</width>
+           <height>30</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string>font-size: 9pt;</string>
+         </property>
+         <property name="text">
+          <string>Please include your operating system, ChronoPulse version, and steps to reproduce the issue.</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignCenter</set>
+         </property>
+         <property name="wordWrap">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </widget>
+      </widget>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="RateScopeTab">
+     <attribute name="title">
+      <string>Rate Scope</string>
+     </attribute>
+     <widget class="QCustomPlot" name="RatePlot" native="true">
+      <property name="geometry">
+       <rect>
+        <x>10</x>
+        <y>10</y>
+        <width>1162</width>
+        <height>516</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="RateScopeExportImageButton">
+      <property name="geometry">
+       <rect>
+        <x>1040</x>
+        <y>532</y>
+        <width>132</width>
+        <height>28</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Export Image</string>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="EventScopeTab">
+     <attribute name="title">
+      <string>Event Scope</string>
+     </attribute>
+     <widget class="QCustomPlot" name="EventScopePlot" native="true">
+      <property name="geometry">
+       <rect>
+        <x>10</x>
+        <y>10</y>
+        <width>1162</width>
+        <height>516</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QSpinBox" name="ScopeScaleSpinBox">
+      <property name="geometry">
+       <rect>
+        <x>215</x>
+        <y>532</y>
+        <width>100</width>
+        <height>28</height>
+       </rect>
+      </property>
+      <property name="minimum">
+       <number>1</number>
+      </property>
+      <property name="maximum">
+       <number>8</number>
+      </property>
+      <property name="value">
+       <number>4</number>
+      </property>
+     </widget>
+     <widget class="QLabel" name="ScopeScaleLabel">
+      <property name="geometry">
+       <rect>
+        <x>65</x>
+        <y>532</y>
+        <width>141</width>
+        <height>28</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <bold>true</bold>
+       </font>
+      </property>
+      <property name="text">
+       <string># of Beats (once synced):</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+      </property>
+     </widget>
+     <widget class="QCheckBox" name="EventShowAtoATimeCheckBox">
+      <property name="geometry">
+       <rect>
+        <x>360</x>
+        <y>532</y>
+        <width>161</width>
+        <height>28</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <bold>true</bold>
+       </font>
+      </property>
+      <property name="text">
+       <string>Show A to A Times</string>
+      </property>
+      <property name="checked">
+       <bool>true</bool>
+      </property>
+     </widget>
+     <widget class="QCheckBox" name="EventShowAtoCTimeCheckBox">
+      <property name="geometry">
+       <rect>
+        <x>530</x>
+        <y>532</y>
+        <width>181</width>
+        <height>28</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <bold>true</bold>
+       </font>
+      </property>
+      <property name="text">
+       <string>Show A to C Times</string>
+      </property>
+      <property name="checked">
+       <bool>true</bool>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="EventScopeExportImageButton">
+      <property name="geometry">
+       <rect>
+        <x>1040</x>
+        <y>532</y>
+        <width>132</width>
+        <height>28</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Export Image</string>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="AdvEventScope1Tab">
+     <attribute name="title">
+      <string>Adv Event Scope 1</string>
+     </attribute>
+     <widget class="AdvancedEventScope::Scope1QImageWidget" name="AdvancedEventScope1" native="true">
+      <property name="geometry">
+       <rect>
+        <x>10</x>
+        <y>10</y>
+        <width>1162</width>
+        <height>550</height>
+       </rect>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="AdvEventScope2Tab">
+     <attribute name="title">
+      <string>Adv Event Scope 2</string>
+     </attribute>
+     <widget class="AdvancedEventScope::Scope2QImageWidget" name="AdvancedEventScope2" native="true">
+      <property name="geometry">
+       <rect>
+        <x>10</x>
+        <y>10</y>
+        <width>1162</width>
+        <height>550</height>
+       </rect>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="BeatScopeTab">
+     <attribute name="title">
+      <string>Beat Scope</string>
+     </attribute>
+     <widget class="BeatScopeQImageWidget" name="BeatScope" native="true">
+      <property name="geometry">
+       <rect>
+        <x>10</x>
+        <y>10</y>
+        <width>1162</width>
+        <height>516</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="BeatScopeExportImageButton">
+      <property name="geometry">
+       <rect>
+        <x>1040</x>
+        <y>532</y>
+        <width>132</width>
+        <height>28</height>
+       </rect>
+      </property>
+      <property name="toolTip">
+       <string>Export the Beat Scope display as a PNG image.</string>
+      </property>
+      <property name="text">
+       <string>Export Image</string>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="SoundScopeTab">
+     <attribute name="title">
+      <string>Sound Scope</string>
+     </attribute>
+     <widget class="SoundScopeWidget" name="SoundScope" native="true">
+      <property name="geometry">
+       <rect>
+        <x>10</x>
+        <y>10</y>
+        <width>1162</width>
+        <height>516</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QCheckBox" name="MarkAEventsCheckBox">
+      <property name="geometry">
+       <rect>
+        <x>18</x>
+        <y>536</y>
+        <width>132</width>
+        <height>24</height>
+       </rect>
+      </property>
+      <property name="toolTip">
+       <string>Reserved for displaying A-event markers on the Sound Scope.</string>
+      </property>
+      <property name="text">
+       <string>Mark A Events</string>
+      </property>
+      <property name="checked">
+       <bool>false</bool>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="SoundScopeExportImageButton">
+      <property name="geometry">
+       <rect>
+        <x>1040</x>
+        <y>532</y>
+        <width>132</width>
+        <height>28</height>
+       </rect>
+      </property>
+      <property name="toolTip">
+       <string>Export the Sound Scope display as a PNG image.</string>
+      </property>
+      <property name="text">
+       <string>Export Image</string>
+      </property>
+     </widget>
+     <widget class="QCheckBox" name="MarkCEventsCheckBox">
+      <property name="geometry">
+       <rect>
+        <x>166</x>
+        <y>536</y>
+        <width>132</width>
+        <height>24</height>
+       </rect>
+      </property>
+      <property name="toolTip">
+       <string>Reserved for displaying C-event markers on the Sound Scope.</string>
+      </property>
+      <property name="text">
+       <string>Mark C Events</string>
+      </property>
+      <property name="checked">
+       <bool>false</bool>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="SignalScopesTab">
+     <attribute name="title">
+      <string>Signal Scopes</string>
+     </attribute>
+     <widget class="SignalScopeFourDisplayWidget" name="SignalScopes" native="true">
+      <property name="geometry">
+       <rect>
+        <x>10</x>
+        <y>10</y>
+        <width>1162</width>
+        <height>550</height>
+       </rect>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="DeviationTab">
+     <attribute name="title">
+      <string>Deviation</string>
+     </attribute>
+     <widget class="QCustomPlot" name="DeviationRatePlot" native="true">
+      <property name="geometry">
+       <rect>
+        <x>10</x>
+        <y>10</y>
+        <width>1162</width>
+        <height>272</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QCustomPlot" name="DeviationAmpPlot" native="true">
+      <property name="geometry">
+       <rect>
+        <x>10</x>
+        <y>290</y>
+        <width>1162</width>
+        <height>272</height>
+       </rect>
+      </property>
+     </widget>
+    </widget>
+   </widget>
+   <widget class="QFrame" name="CommandRailFrame">
+    <property name="geometry">
+     <rect>
+      <x>1204</x>
+      <y>98</y>
+      <width>68</width>
+      <height>612</height>
+     </rect>
+    </property>
+    <property name="frameShape">
+     <enum>QFrame::Shape::StyledPanel</enum>
+    </property>
+    <property name="frameShadow">
+     <enum>QFrame::Shadow::Raised</enum>
+    </property>
+    <widget class="QPushButton" name="StartPushButton">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>6</y>
+       <width>48</width>
+       <height>48</height>
+      </rect>
+     </property>
+     <property name="minimumSize">
+      <size>
+       <width>48</width>
+       <height>48</height>
+      </size>
+     </property>
+     <property name="maximumSize">
+      <size>
+       <width>48</width>
+       <height>48</height>
+      </size>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+     <property name="autoDefault">
+      <bool>false</bool>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="ResetPushButton">
+     <property name="enabled">
+      <bool>false</bool>
+     </property>
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>56</y>
+       <width>48</width>
+       <height>48</height>
+      </rect>
+     </property>
+     <property name="minimumSize">
+      <size>
+       <width>48</width>
+       <height>48</height>
+      </size>
+     </property>
+     <property name="maximumSize">
+      <size>
+       <width>48</width>
+       <height>48</height>
+      </size>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+     <property name="autoDefault">
+      <bool>false</bool>
+     </property>
+    </widget>
+    <widget class="QFrame" name="PositionButtonsFrame">
+     <property name="geometry">
+      <rect>
+       <x>6</x>
+       <y>108</y>
+       <width>56</width>
+       <height>502</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string>QFrame#PositionButtonsFrame { border: none; background: transparent; };</string>
+     </property>
+     <property name="frameShape">
+      <enum>QFrame::Shape::NoFrame</enum>
+     </property>
+     <property name="frameShadow">
+      <enum>QFrame::Shadow::Plain</enum>
+     </property>
+     <layout class="QVBoxLayout" name="PositionButtonsLayout">
+      <property name="spacing">
+       <number>2</number>
+      </property>
+      <property name="sizeConstraint">
+       <enum>QLayout::SizeConstraint::SetNoConstraint</enum>
+      </property>
+      <property name="leftMargin">
+       <number>0</number>
+      </property>
+      <property name="topMargin">
+       <number>0</number>
+      </property>
+      <property name="rightMargin">
+       <number>0</number>
+      </property>
+      <property name="bottomMargin">
+       <number>4</number>
+      </property>
+      <item>
+       <widget class="QPushButton" name="PositionDUPushButton">
+        <property name="minimumSize">
+         <size>
+          <width>48</width>
+          <height>48</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>48</width>
+          <height>48</height>
+         </size>
+        </property>
+        <property name="text">
+         <string/>
+        </property>
+        <property name="checkable">
+         <bool>true</bool>
+        </property>
+        <property name="checked">
+         <bool>false</bool>
+        </property>
+        <property name="autoDefault">
+         <bool>false</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="PositionDDPushButton">
+        <property name="minimumSize">
+         <size>
+          <width>48</width>
+          <height>48</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>48</width>
+          <height>48</height>
+         </size>
+        </property>
+        <property name="text">
+         <string/>
+        </property>
+        <property name="checkable">
+         <bool>true</bool>
+        </property>
+        <property name="autoDefault">
+         <bool>false</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="PositionCLPushButton">
+        <property name="minimumSize">
+         <size>
+          <width>48</width>
+          <height>48</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>48</width>
+          <height>48</height>
+         </size>
+        </property>
+        <property name="text">
+         <string/>
+        </property>
+        <property name="checkable">
+         <bool>true</bool>
+        </property>
+        <property name="autoDefault">
+         <bool>false</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="PositionCDmPushButton">
+        <property name="minimumSize">
+         <size>
+          <width>48</width>
+          <height>48</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>48</width>
+          <height>48</height>
+         </size>
+        </property>
+        <property name="text">
+         <string/>
+        </property>
+        <property name="checkable">
+         <bool>true</bool>
+        </property>
+        <property name="autoDefault">
+         <bool>false</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="PositionCDPushButton">
+        <property name="minimumSize">
+         <size>
+          <width>48</width>
+          <height>48</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>48</width>
+          <height>48</height>
+         </size>
+        </property>
+        <property name="text">
+         <string/>
+        </property>
+        <property name="checkable">
+         <bool>true</bool>
+        </property>
+        <property name="autoDefault">
+         <bool>false</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="PositionCDpPushButton">
+        <property name="minimumSize">
+         <size>
+          <width>48</width>
+          <height>48</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>48</width>
+          <height>48</height>
+         </size>
+        </property>
+        <property name="text">
+         <string/>
+        </property>
+        <property name="checkable">
+         <bool>true</bool>
+        </property>
+        <property name="autoDefault">
+         <bool>false</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="PositionCRPushButton">
+        <property name="minimumSize">
+         <size>
+          <width>48</width>
+          <height>48</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>48</width>
+          <height>48</height>
+         </size>
+        </property>
+        <property name="text">
+         <string/>
+        </property>
+        <property name="checkable">
+         <bool>true</bool>
+        </property>
+        <property name="autoDefault">
+         <bool>false</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="PositionCUpPushButton">
+        <property name="minimumSize">
+         <size>
+          <width>48</width>
+          <height>48</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>48</width>
+          <height>48</height>
+         </size>
+        </property>
+        <property name="text">
+         <string/>
+        </property>
+        <property name="checkable">
+         <bool>true</bool>
+        </property>
+        <property name="autoDefault">
+         <bool>false</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="PositionCUPushButton">
+        <property name="minimumSize">
+         <size>
+          <width>48</width>
+          <height>48</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>48</width>
+          <height>48</height>
+         </size>
+        </property>
+        <property name="text">
+         <string/>
+        </property>
+        <property name="checkable">
+         <bool>true</bool>
+        </property>
+        <property name="autoDefault">
+         <bool>false</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="PositionCUmPushButton">
+        <property name="minimumSize">
+         <size>
+          <width>48</width>
+          <height>48</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>48</width>
+          <height>48</height>
+         </size>
+        </property>
+        <property name="text">
+         <string/>
+        </property>
+        <property name="checkable">
+         <bool>true</bool>
+        </property>
+        <property name="autoDefault">
+         <bool>false</bool>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </widget>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1280</width>
+     <height>26</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>QCustomPlot</class>
+   <extends>QWidget</extends>
+   <header>qcustomplot.h</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>SoundScopeWidget</class>
+   <extends>QWidget</extends>
+   <header>SoundScopeWidget.h</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>BeatScopeQImageWidget</class>
+   <extends>QWidget</extends>
+   <header>BeatScopeQImageWidget.h</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>AdvancedEventScope::Scope1QImageWidget</class>
+   <extends>QWidget</extends>
+   <header>AdvEventScope/AdvancedEventScopeQImageWidget.h</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>AdvancedEventScope::Scope2QImageWidget</class>
+   <extends>QWidget</extends>
+   <header>AdvEventScope/AdvancedEventScopeQImageWidget.h</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>SignalScopeFourDisplayWidget</class>
+   <extends>QWidget</extends>
+   <header>SignalScopeFourDisplayWidget.h</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>LimitedPopupComboBox</class>
+   <extends>QComboBox</extends>
+   <header>LimitedPopupComboBox.h</header>
+  </customwidget>
+  <customwidget>
+   <class>AudioCalibrationWidget</class>
+   <extends>QWidget</extends>
+   <header>AudioCalibrationWidget.h</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>PlaybackCalibrationWidget</class>
+   <extends>QWidget</extends>
+   <header>PlaybackCalibrationWidget.h</header>
+   <container>1</container>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>

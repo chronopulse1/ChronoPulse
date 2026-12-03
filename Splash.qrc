@@ -1,0 +1,9 @@
+<!DOCTYPE RCC>
+<RCC version="1.0">
+    <qresource prefix="/video">
+        <file compression-algorithm="none" alias="Splash.mp4">Splash/Splash.mp4</file>
+    </qresource>
+    <qresource prefix="/image">
+        <file compression-algorithm="none" alias="Splash.png">Splash/Splash.png</file>
+    </qresource>	
+</RCC>

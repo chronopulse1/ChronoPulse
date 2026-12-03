@@ -1,0 +1,5 @@
+
+Delete old ChronoPulse Manually
+
+sudo rm -rf "/Library/Application Support/ChronoPulse"
+sudo rm -rf "/Applications/ChronoPulse.app" "/Applications/ChronoPulse Maintenance Tool"

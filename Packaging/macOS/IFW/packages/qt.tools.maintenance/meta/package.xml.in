@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package>
+    <DisplayName>ChronoPulse Maintenance Support</DisplayName>
+    <Description>Signed Qt Installer Framework maintenance and update support</Description>
+    <Version>@IFW_COMPONENT_VERSION@</Version>
+    <ReleaseDate>@RELEASE_DATE@</ReleaseDate>
+    <!--
+      This support component follows the ChronoPulse application through an
+      automatic dependency. It deliberately does not combine Virtual with
+      Default or ForcedInstallation: some Qt IFW releases normalize forced
+      installation into default-selection state and then reject that state for
+      virtual components. Checkable=false removes the user-selectable checkbox,
+      while AutoDependOn installs and updates this component with ChronoPulse.
+    -->
+    <Essential>true</Essential>
+    <AutoDependOn>com.chronopulse.app</AutoDependOn>
+    <Checkable>false</Checkable>
+    <Script>installscript.qs</Script>
+</Package>

@@ -1,0 +1,5 @@
+<RCC>
+  <qresource prefix="/icons">
+        <file alias="ChronoPulse.png">Icons/windows/png/ChronoPulse_256x256.png</file>
+    </qresource>
+</RCC>

@@ -1,0 +1,12 @@
+/*
+ * ChronoPulse Qt Installer Framework controller.
+ *
+ * Existing installations are updated by launching their installed
+ * ChronoPulse maintenance tool from the single-EXE bootstrapper with a
+ * temporary embedded repository. The internal IFW binary reaches this
+ * controller only for a new installation, so no mode switching is performed
+ * here.
+ */
+function Controller()
+{
+}

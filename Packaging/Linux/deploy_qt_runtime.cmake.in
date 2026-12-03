@@ -1,0 +1,116 @@
+# Install-time Qt deployment for the self-contained Linux package.
+# This file is configured by CMake. @ONLY substitution deliberately writes the
+# executable and objdump paths as literal strings instead of passing them
+# through qt_generate_deploy_script()'s argument forwarding.
+
+include("@QT_DEPLOY_SUPPORT@")
+include("${CMAKE_CURRENT_LIST_DIR}/ChronoPulse-plugins.cmake" OPTIONAL)
+set(__QT_DEPLOY_I18N_CATALOGS "")
+
+# Qt's generated deploy support file may capture GNUInstallDirs' special
+# root-prefix transformation as "usr/opt/..." even though this package installs
+# ChronoPulse directly below /opt.  The generic Linux deployer uses these public
+# variables when computing plugin RPATHs, so keep them aligned with the actual
+# package layout before calling qt_deploy_runtime_dependencies().
+set(QT_DEPLOY_BIN_DIR "opt/chronopulse/bin")
+set(QT_DEPLOY_LIB_DIR "opt/chronopulse/lib")
+set(QT_DEPLOY_LIBEXEC_DIR "opt/chronopulse/libexec")
+set(QT_DEPLOY_PLUGINS_DIR "opt/chronopulse/plugins")
+set(QT_DEPLOY_QML_DIR "opt/chronopulse/qml")
+
+message(STATUS "ChronoPulse Qt deploy bin dir: '${QT_DEPLOY_BIN_DIR}'")
+message(STATUS "ChronoPulse Qt deploy lib dir: '${QT_DEPLOY_LIB_DIR}'")
+message(STATUS "ChronoPulse Qt deploy plugins dir: '${QT_DEPLOY_PLUGINS_DIR}'")
+
+set(_chronopulse_deploy_executable [==[@CHRONOPULSE_DEPLOY_EXECUTABLE@]==])
+set(_chronopulse_objdump [==[@CHRONOPULSE_OBJDUMP_EXECUTABLE@]==])
+
+message(STATUS
+    "ChronoPulse Qt deployment executable: '${_chronopulse_deploy_executable}'")
+message(STATUS
+    "ChronoPulse Qt package staging prefix: '${QT_DEPLOY_PREFIX}'")
+
+if(_chronopulse_deploy_executable STREQUAL "")
+    message(FATAL_ERROR
+        "ChronoPulse deployment executable path was generated empty. "
+        "Inspect .qt/deploy_ChronoPulse_direct.cmake in the build directory.")
+endif()
+
+if(NOT EXISTS "${_chronopulse_deploy_executable}")
+    message(FATAL_ERROR
+        "ChronoPulse build executable does not exist: "
+        "'${_chronopulse_deploy_executable}'")
+endif()
+
+if(_chronopulse_objdump STREQUAL "" OR NOT EXISTS "${_chronopulse_objdump}")
+    message(FATAL_ERROR
+        "GNU objdump was not found at the configured path: "
+        "'${_chronopulse_objdump}'")
+endif()
+
+set(CMAKE_GET_RUNTIME_DEPENDENCIES_PLATFORM "linux+elf")
+set(CMAKE_GET_RUNTIME_DEPENDENCIES_TOOL "objdump")
+set(CMAKE_GET_RUNTIME_DEPENDENCIES_COMMAND "${_chronopulse_objdump}")
+
+execute_process(
+    COMMAND "${_chronopulse_objdump}" -p "${_chronopulse_deploy_executable}"
+    RESULT_VARIABLE _chronopulse_objdump_result
+    ERROR_VARIABLE _chronopulse_objdump_error
+    OUTPUT_QUIET
+)
+if(NOT _chronopulse_objdump_result EQUAL 0)
+    message(FATAL_ERROR
+        "objdump could not inspect the ChronoPulse executable before Qt "
+        "deployment. Executable: '${_chronopulse_deploy_executable}'\n"
+        "objdump error: ${_chronopulse_objdump_error}")
+endif()
+
+qt_deploy_runtime_dependencies(
+    EXECUTABLE "${_chronopulse_deploy_executable}"
+    BIN_DIR "@CMAKE_INSTALL_BINDIR@"
+    LIB_DIR "@CMAKE_INSTALL_LIBDIR@"
+    PLUGINS_DIR "@CHRONOPULSE_DEPLOY_PLUGINS_DIR@"
+    # ChronoPulse uses only SQLite. Exclude every optional SQL driver whose
+    # external database client library is not part of a normal Ubuntu desktop.
+    # These plugins are discovered whenever QtSql is linked, even though the
+    # application never loads them.
+    EXCLUDE_PLUGINS
+        qsqlibase
+        qsqlmimer
+        qsqloci
+        qsqlmysql
+        qsqlodbc
+        qsqlpsql
+    # QML debugging plugins are development tools and pull in large, unrelated
+    # Qt Quick/Quick3D dependencies. ChronoPulse does not use them at runtime.
+    EXCLUDE_PLUGIN_TYPES qmltooling
+    NO_TRANSLATIONS
+    VERBOSE
+)
+
+
+# Defense in depth: Qt versions and custom Qt kits can expose additional SQL
+# plugins under slightly different deployment metadata. Keep the packaged SQL
+# directory as an explicit SQLite-only whitelist before CPack runs
+# dpkg-shlibdeps. This prevents an unused plugin from creating a hard package
+# dependency on Oracle, Firebird/InterBase, Mimer, MySQL, ODBC, or PostgreSQL.
+set(_chronopulse_sql_driver_dir
+    "${QT_DEPLOY_PREFIX}/${QT_DEPLOY_PLUGINS_DIR}/sqldrivers")
+if(IS_DIRECTORY "${_chronopulse_sql_driver_dir}")
+    file(GLOB _chronopulse_sql_driver_files
+        LIST_DIRECTORIES FALSE
+        "${_chronopulse_sql_driver_dir}/*")
+    foreach(_chronopulse_sql_driver IN LISTS _chronopulse_sql_driver_files)
+        get_filename_component(
+            _chronopulse_sql_driver_name
+            "${_chronopulse_sql_driver}"
+            NAME)
+        if(NOT _chronopulse_sql_driver_name MATCHES
+                "^libqsqlite\\.so(\\..*)?$")
+            message(STATUS
+                "Removing unused Qt SQL driver from package: "
+                "${_chronopulse_sql_driver_name}")
+            file(REMOVE "${_chronopulse_sql_driver}")
+        endif()
+    endforeach()
+endif()

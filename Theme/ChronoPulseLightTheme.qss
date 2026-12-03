@@ -1,0 +1,1249 @@
+/*
+    ChronoPulseLightTheme.qss - bright theme
+
+    Target UI:
+      ChronoPulse_MainWindow_scope_tabs_settings_first_v17_restored.ui
+
+    Scope:
+      - Settings / Advanced is the first tab in GraphicsTabWidget.
+      - All original scope tabs remain separate and visible.
+      - Live result values retain colors and units in the UI/helper.
+      - Right command rail uses named watch-position buttons.
+      - SetupTabWidget contains Input, Simulation, Analysis, Misc, Positions.
+
+    Compatibility notes:
+      - Avoids Qt-fragile QSS constructs: no :not(...), no rgba(...), no CSS
+        triangle borders, and no web-only properties.
+      - Pi/Linux tab-scroller arrow icons are applied by ChronoPulseTheme.cpp.
+*/
+
+* {
+    font-family: "Segoe UI", "Arial";
+    color: #172838;
+    selection-background-color: #007FA8;
+    selection-color: #FFFFFF;
+}
+
+QMainWindow,
+QWidget#CentralWidget {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+                                stop:0 #F2F6FA,
+                                stop:0.45 #FFFFFF,
+                                stop:1 #F4EDF9);
+}
+
+QMenuBar {
+    background-color: #F2F6FA;
+    color: #29465A;
+    border-bottom: 1px solid #7B9BAD;
+}
+
+QMenuBar::item {
+    color: #29465A;
+    background: transparent;
+    padding: 3px 8px;
+}
+
+QMenuBar::item:selected {
+    background-color: #D5EAF2;
+    color: #172838;
+}
+
+QStatusBar {
+    background-color: #F2F6FA;
+    color: #52697D;
+    border-top: 1px solid #7B9BAD;
+}
+
+QToolTip {
+    /* Keep every hover hint visually identical to the monitor-logo hint.
+       An explicit tooltip font prevents large/specialized source-widget
+       fonts from being inherited by QToolTip on some Qt platforms. */
+    font-family: "Segoe UI", "Arial";
+    font-size: 9pt;
+    font-weight: 400;
+    font-style: normal;
+    color: #172838;
+    background-color: #FFFFFF;
+    border: 1px solid #007FA8;
+    padding: 4px;
+}
+
+/* -------------------------------------------------------------------------
+   Card frames
+   ------------------------------------------------------------------------- */
+QFrame#MeasurementFrame,
+QFrame#RateDisplayFrame,
+QFrame#BeatErrorDisplayFrame,
+QFrame#AmplitudeDisplayFrame,
+QFrame#BPHDisplayFrame,
+QFrame#LiftAngleDisplayFrame,
+QFrame#BrandFrame,
+QFrame#RunFrame,
+QFrame#WatchFrame,
+QFrame#InputSetupFrame,
+QFrame#SimFrame,
+QFrame#AnalysisFrame,
+QFrame#MiscFrame,
+QFrame#PositionSetupFrame,
+QFrame#CommandRailFrame {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+                                stop:0 #FFFFFF,
+                                stop:0.58 #F7FAFC,
+                                stop:1 #EEF3F7);
+    border: 1px solid #4D8FAA;
+    border-radius: 7px;
+}
+
+QFrame#MeasurementFrame {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                                stop:0 #F8FBFD,
+                                stop:0.50 #FFFFFF,
+                                stop:1 #F4EDF9);
+}
+
+QFrame#RateDisplayFrame,
+QFrame#BeatErrorDisplayFrame,
+QFrame#AmplitudeDisplayFrame,
+QFrame#BPHDisplayFrame,
+QFrame#LiftAngleDisplayFrame,
+QFrame#BrandFrame {
+    border: 1px solid #7795AA;
+    border-radius: 6px;
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+                                stop:0 #FFFFFF,
+                                stop:0.55 #F8FBFD,
+                                stop:1 #EEF3F7);
+}
+
+QLabel {
+    color: #172838;
+    background: transparent;
+}
+
+QLabel#RunFrameTitleLabel,
+QLabel#WatchFrameTitleLabel,
+QLabel#InputSetupFrameTitleLabel,
+QLabel#SimFrameTitleLabel,
+QLabel#AnalysisFrameTitleLabel,
+QLabel#MiscLabel,
+QLabel#PositionSetupFrameTitleLabel,
+QLabel#SettingsWorkspaceTitleLabel,
+QLabel#Results {
+    color: #007FA8;
+    font-size: 11pt;
+    font-weight: bold;
+    border: none;
+}
+
+QLabel#SettingsWorkspaceHintLabel,
+QLabel#LiveControlHintLabel,
+QLabel#WatchSettingsHintLabel,
+QLabel#HighPassPresetHintLabel,
+QLabel#PositionSetupHintLabel,
+QLabel#PositionSetStatusLabel,
+QLabel#FullPositionSetLabel,
+QLabel#ReducedPositionSetLabel {
+    color: #52697D;
+    font-size: 8pt;
+    font-weight: normal;
+}
+
+QLabel#RateLabel,
+QLabel#BeatErrorLabel,
+QLabel#AmplitudeLabel,
+QLabel#BPHLabel,
+QLabel#LiftAngleResultLabel {
+    color: #52697D;
+    font-size: 8pt;
+    font-weight: bold;
+}
+
+QLabel#RateValueLabel,
+QLabel#BeatErrorValueLabel,
+QLabel#AmplitudeValueLabel,
+QLabel#BPHValueLabel,
+QLabel#LiftAngleValueLabel {
+    font-size: 14pt;
+    font-weight: bold;
+}
+
+QLabel#RateValueLabel { color: #A65B00; }
+QLabel#BeatErrorValueLabel { color: #007FA8; }
+QLabel#AmplitudeValueLabel { color: #087A4E; }
+QLabel#BPHValueLabel { color: #6E3DB7; }
+QLabel#LiftAngleValueLabel { color: #9A6500; }
+
+QLabel#BrandNameLabel { color: #172838; }
+QLabel#MeasurementTimerValueLabel { color: #087A4E; }
+
+/* -------------------------------------------------------------------------
+   Inputs
+   ------------------------------------------------------------------------- */
+QLineEdit,
+QComboBox,
+QSpinBox,
+QDoubleSpinBox {
+    background-color: #FFFFFF;
+    color: #172838;
+    border: 1px solid #5A8EB4;
+    border-radius: 4px;
+    padding-left: 6px;
+    padding-right: 22px;
+    min-height: 20px;
+    font-weight: bold;
+    selection-background-color: #007FA8;
+    selection-color: #FFFFFF;
+}
+
+QLineEdit:focus,
+QComboBox:focus,
+QSpinBox:focus,
+QDoubleSpinBox:focus {
+    border: 1px solid #007FA8;
+    background-color: #EEF5F9;
+}
+
+QLineEdit:disabled,
+QComboBox:disabled,
+QSpinBox:disabled,
+QDoubleSpinBox:disabled {
+    color: #60788A;
+    background-color: #E3EAF0;
+    border: 1px solid #A8B7C2;
+}
+
+QComboBox::drop-down {
+    subcontrol-origin: border;
+    subcontrol-position: top right;
+    width: 22px;
+    border-left: 1px solid #5A8EB4;
+    border-top-right-radius: 4px;
+    border-bottom-right-radius: 4px;
+    background-color: #EEF5F9;
+}
+
+QComboBox::drop-down:hover {
+    background-color: #DCEEF5;
+    border-left: 1px solid #007FA8;
+}
+
+QComboBox::down-arrow {
+    image: url(:/themes/arrow_down_cyan.png);
+    width: 12px;
+    height: 8px;
+}
+
+QComboBox::down-arrow:disabled {
+    image: url(:/themes/arrow_down_disabled.png);
+}
+
+QComboBox QAbstractItemView {
+    background-color: #FFFFFF;
+    color: #172838;
+    selection-background-color: #007FA8;
+    selection-color: #FFFFFF;
+    border: 1px solid #5A8EB4;
+    outline: 0;
+}
+
+QSpinBox::up-button,
+QDoubleSpinBox::up-button {
+    subcontrol-origin: border;
+    subcontrol-position: top right;
+    width: 22px;
+    height: 10px;
+    border-left: 1px solid #5A8EB4;
+    border-bottom: 1px solid #8AA2B3;
+    border-top-right-radius: 4px;
+    background-color: #EEF5F9;
+}
+
+QSpinBox::down-button,
+QDoubleSpinBox::down-button {
+    subcontrol-origin: border;
+    subcontrol-position: bottom right;
+    width: 22px;
+    height: 10px;
+    border-left: 1px solid #5A8EB4;
+    border-bottom-right-radius: 4px;
+    background-color: #EEF5F9;
+}
+
+QSpinBox::up-button:hover,
+QSpinBox::down-button:hover,
+QDoubleSpinBox::up-button:hover,
+QDoubleSpinBox::down-button:hover {
+    background-color: #DCEEF5;
+    border-left: 1px solid #007FA8;
+}
+
+QSpinBox::up-arrow,
+QDoubleSpinBox::up-arrow {
+    image: url(:/themes/arrow_up_cyan.png);
+    width: 9px;
+    height: 7px;
+}
+
+QSpinBox::down-arrow,
+QDoubleSpinBox::down-arrow {
+    image: url(:/themes/arrow_down_cyan.png);
+    width: 9px;
+    height: 7px;
+}
+
+QSpinBox::up-arrow:disabled,
+QDoubleSpinBox::up-arrow:disabled {
+    image: url(:/themes/arrow_up_disabled.png);
+}
+
+QSpinBox::down-arrow:disabled,
+QDoubleSpinBox::down-arrow:disabled {
+    image: url(:/themes/arrow_down_disabled.png);
+}
+
+QSpinBox#ScopeScaleSpinBox {
+    padding-left: 3px;
+    padding-right: 15px;
+}
+
+QSpinBox#ScopeScaleSpinBox::up-button,
+QSpinBox#ScopeScaleSpinBox::down-button {
+    width: 14px;
+}
+
+QSpinBox#ScopeScaleSpinBox::up-arrow,
+QSpinBox#ScopeScaleSpinBox::down-arrow {
+    width: 7px;
+    height: 5px;
+}
+
+QLineEdit#HighLineEdit {
+    min-height: 22px;
+}
+
+/* -------------------------------------------------------------------------
+   Buttons and checks
+   ------------------------------------------------------------------------- */
+QPushButton {
+    color: #007FA8;
+    background-color: #FFFFFF;
+    border: 1px solid #007FA8;
+    border-radius: 5px;
+    padding: 3px 8px;
+    font-weight: bold;
+}
+
+QPushButton:hover {
+    color: #172838;
+    background-color: #DCEEF5;
+    border: 1px solid #009CCB;
+}
+
+QPushButton:pressed,
+QPushButton:checked {
+    color: #FFFFFF;
+    background-color: #007FA8;
+    border: 1px solid #6FD3EC;
+}
+
+QPushButton:disabled {
+    color: #8598A7;
+    background-color: #E3EAF0;
+    border: 1px solid #A8B7C2;
+}
+
+QPushButton#StartPushButton {
+    color: #FFFFFF;
+    background-color: #087A4E;
+    border: 1px solid #58C99C;
+}
+
+QPushButton#StartPushButton:hover {
+    background-color: #0A9961;
+}
+
+QPushButton#StopPushButton,
+QPushButton#ResetPushButton {
+    color: #FFFFFF;
+    background-color: #B4233A;
+    border: 1px solid #D74358;
+}
+
+QPushButton#StopPushButton:hover,
+QPushButton#ResetPushButton:hover {
+    background-color: #962036;
+}
+
+QPushButton#PositionDUPushButton,
+QPushButton#PositionDDPushButton,
+QPushButton#PositionCLPushButton,
+QPushButton#PositionCDmPushButton,
+QPushButton#PositionCDPushButton,
+QPushButton#PositionCDpPushButton,
+QPushButton#PositionCRPushButton,
+QPushButton#PositionCUpPushButton,
+QPushButton#PositionCUPushButton,
+QPushButton#PositionCUmPushButton {
+    color: #172838;
+    background-color: #FFFFFF;
+    border: 1px solid #7795AA;
+    border-radius: 5px;
+    padding: 2px 4px;
+}
+
+QPushButton#PositionDUPushButton:hover,
+QPushButton#PositionDDPushButton:hover,
+QPushButton#PositionCLPushButton:hover,
+QPushButton#PositionCDmPushButton:hover,
+QPushButton#PositionCDPushButton:hover,
+QPushButton#PositionCDpPushButton:hover,
+QPushButton#PositionCRPushButton:hover,
+QPushButton#PositionCUpPushButton:hover,
+QPushButton#PositionCUPushButton:hover,
+QPushButton#PositionCUmPushButton:hover {
+    color: #172838;
+    border: 1px solid #007FA8;
+    background-color: #DCEEF5;
+}
+
+QPushButton#PositionDUPushButton:checked,
+QPushButton#PositionDDPushButton:checked,
+QPushButton#PositionCLPushButton:checked,
+QPushButton#PositionCDmPushButton:checked,
+QPushButton#PositionCDPushButton:checked,
+QPushButton#PositionCDpPushButton:checked,
+QPushButton#PositionCRPushButton:checked,
+QPushButton#PositionCUpPushButton:checked,
+QPushButton#PositionCUPushButton:checked,
+QPushButton#PositionCUmPushButton:checked {
+    color: #FFFFFF;
+    background-color: #007FA8;
+    border: 1px solid #6FD3EC;
+}
+
+QCheckBox,
+QRadioButton {
+    color: #172838;
+    spacing: 6px;
+    background: transparent;
+}
+
+QCheckBox::indicator,
+QRadioButton::indicator {
+    width: 14px;
+    height: 14px;
+}
+
+QCheckBox::indicator:unchecked,
+QRadioButton::indicator:unchecked {
+    background-color: #FFFFFF;
+    border: 1px solid #5A8EB4;
+}
+
+QCheckBox::indicator:checked,
+QRadioButton::indicator:checked {
+    background-color: #007FA8;
+    border: 1px solid #6FD3EC;
+}
+
+/* -------------------------------------------------------------------------
+   Slider
+   ------------------------------------------------------------------------- */
+QSlider::groove:horizontal {
+    height: 6px;
+    background: #E3EAF0;
+    border: 1px solid #8BA2B3;
+    border-radius: 3px;
+}
+
+QSlider::handle:horizontal {
+    width: 14px;
+    margin: -5px 0;
+    border-radius: 7px;
+    background: #007FA8;
+    border: 1px solid #6FD3EC;
+}
+
+QSlider::sub-page:horizontal {
+    background: #4BA1BC;
+    border-radius: 3px;
+}
+
+/* -------------------------------------------------------------------------
+   Tabs
+   ------------------------------------------------------------------------- */
+QTabWidget#GraphicsTabWidget,
+QTabWidget#SetupTabWidget {
+    background: transparent;
+    border: none;
+}
+
+QTabWidget#GraphicsTabWidget::pane,
+QTabWidget#SetupTabWidget::pane {
+    border: 1px solid #4D8FAA;
+    border-radius: 7px;
+    background-color: #FFFFFF;
+    top: -1px;
+}
+
+QTabWidget#GraphicsTabWidget QTabBar::tab,
+QTabWidget#SetupTabWidget QTabBar::tab {
+    color: #52697D;
+    background-color: #E3EAF0;
+    border: 1px solid #8BA2B3;
+    border-bottom: none;
+    padding: 5px 9px;
+    min-height: 20px;
+}
+
+QTabWidget#GraphicsTabWidget QTabBar::tab:selected,
+QTabWidget#SetupTabWidget QTabBar::tab:selected {
+    color: #172838;
+    background-color: #D5EAF2;
+    border: 1px solid #007FA8;
+    border-bottom: 1px solid #D5EAF2;
+}
+
+QTabWidget#GraphicsTabWidget QTabBar::tab:hover,
+QTabWidget#SetupTabWidget QTabBar::tab:hover {
+    color: #172838;
+    background-color: #DCEEF5;
+}
+
+QTabBar QToolButton {
+    background-color: #FFFFFF;
+    border: 1px solid #007FA8;
+    border-radius: 4px;
+    min-width: 18px;
+    min-height: 18px;
+}
+
+QTabBar QToolButton:hover {
+    background-color: #DCEEF5;
+    border: 1px solid #009CCB;
+}
+
+QTabBar QToolButton:disabled {
+    background-color: #E3EAF0;
+    border: 1px solid #A8B7C2;
+}
+
+/* -------------------------------------------------------------------------
+   Scroll bars
+   ------------------------------------------------------------------------- */
+QScrollBar:vertical,
+QScrollBar:horizontal {
+    background-color: #F2F6FA;
+    border: none;
+    margin: 0;
+}
+
+QScrollBar::handle:vertical,
+QScrollBar::handle:horizontal {
+    background-color: #6C8FA5;
+    border-radius: 4px;
+    min-height: 20px;
+    min-width: 20px;
+}
+
+QScrollBar::handle:vertical:hover,
+QScrollBar::handle:horizontal:hover {
+    background-color: #007FA8;
+}
+
+QScrollBar::add-line,
+QScrollBar::sub-line,
+QScrollBar::add-page,
+QScrollBar::sub-page {
+    background: transparent;
+    border: none;
+}
+
+/* -------------------------------------------------------------------------
+   Dialog/open-save readability fix
+   ------------------------------------------------------------------------- */
+QDialog,
+QFileDialog {
+    background-color: #F2F6FA;
+    color: #172838;
+}
+
+QFileDialog QWidget {
+    background-color: #F2F6FA;
+    color: #172838;
+}
+
+QFileDialog QLabel,
+QFileDialog QCheckBox,
+QFileDialog QRadioButton {
+    background: transparent;
+    color: #172838;
+}
+
+QFileDialog QListView,
+QFileDialog QTreeView,
+QFileDialog QTableView,
+QFileDialog QColumnView,
+QFileDialog QAbstractItemView,
+QDialog QListView,
+QDialog QTreeView,
+QDialog QTableView,
+QDialog QColumnView,
+QDialog QAbstractItemView {
+    background-color: #FFFFFF;
+    alternate-background-color: #FFFFFF;
+    color: #172838;
+    border: 1px solid #8AA2B3;
+    selection-background-color: #007FA8;
+    selection-color: #FFFFFF;
+    outline: 0;
+}
+
+QFileDialog QListView::item,
+QFileDialog QTreeView::item,
+QFileDialog QTableView::item,
+QFileDialog QColumnView::item,
+QDialog QListView::item,
+QDialog QTreeView::item,
+QDialog QTableView::item,
+QDialog QColumnView::item {
+    color: #172838;
+    padding: 3px;
+}
+
+QFileDialog QListView::item:hover,
+QFileDialog QTreeView::item:hover,
+QFileDialog QTableView::item:hover,
+QFileDialog QColumnView::item:hover,
+QDialog QListView::item:hover,
+QDialog QTreeView::item:hover,
+QDialog QTableView::item:hover,
+QDialog QColumnView::item:hover {
+    background-color: #DCEEF5;
+    color: #172838;
+}
+
+QFileDialog QListView::item:selected,
+QFileDialog QTreeView::item:selected,
+QFileDialog QTableView::item:selected,
+QFileDialog QColumnView::item:selected,
+QDialog QListView::item:selected,
+QDialog QTreeView::item:selected,
+QDialog QTableView::item:selected,
+QDialog QColumnView::item:selected {
+    background-color: #007FA8;
+    color: #FFFFFF;
+}
+
+QFileDialog QHeaderView::section,
+QDialog QHeaderView::section {
+    background-color: #FFFFFF;
+    color: #172838;
+    border: 1px solid #8AA2B3;
+    padding: 4px;
+}
+
+QFileDialog QLineEdit,
+QFileDialog QComboBox,
+QDialog QLineEdit,
+QDialog QComboBox {
+    background-color: #FFFFFF;
+    color: #172838;
+    border: 1px solid #5A8EB4;
+    border-radius: 4px;
+    padding-left: 6px;
+    padding-right: 22px;
+    selection-background-color: #007FA8;
+    selection-color: #FFFFFF;
+}
+
+QFileDialog QComboBox QAbstractItemView,
+QDialog QComboBox QAbstractItemView {
+    background-color: #FFFFFF;
+    color: #172838;
+    border: 1px solid #5A8EB4;
+    selection-background-color: #007FA8;
+    selection-color: #FFFFFF;
+}
+
+QFileDialog QPushButton,
+QDialogButtonBox QPushButton,
+QDialog QPushButton {
+    color: #007FA8;
+    background-color: #FFFFFF;
+    border: 1px solid #007FA8;
+    border-radius: 5px;
+    padding: 4px 10px;
+    font-weight: bold;
+}
+
+QFileDialog QPushButton:hover,
+QDialogButtonBox QPushButton:hover,
+QDialog QPushButton:hover {
+    color: #172838;
+    background-color: #DCEEF5;
+    border: 1px solid #009CCB;
+}
+
+
+/* v1.7 clean brand header + compact square icon rail */
+QFrame#BrandFrame {
+    border: 1px solid #4D8FAA;
+    border-radius: 7px;
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+                                stop:0 #F8FBFD,
+                                stop:0.55 #F4EDF9,
+                                stop:1 #EEF3F7);
+}
+
+QLabel#ModeLiveStatusLabel,
+QLabel#ModePlaybackStatusLabel,
+QLabel#ModeSimulationStatusLabel {
+    border: 1px solid #8AA2B3;
+    border-radius: 4px;
+    background: rgba(17, 31, 46, 190);
+    color: #52697D;
+    padding: 0px;
+}
+
+QPushButton#StartPushButton,
+QPushButton#ResetPushButton,
+QPushButton#PositionDUPushButton,
+QPushButton#PositionDDPushButton,
+QPushButton#PositionCLPushButton,
+QPushButton#PositionCDmPushButton,
+QPushButton#PositionCDPushButton,
+QPushButton#PositionCDpPushButton,
+QPushButton#PositionCRPushButton,
+QPushButton#PositionCUpPushButton,
+QPushButton#PositionCUPushButton,
+QPushButton#PositionCUmPushButton {
+    min-width: 48px;
+    max-width: 48px;
+    min-height: 48px;
+    max-height: 48px;
+    padding: 0px;
+    border-radius: 8px;
+    qproperty-iconSize: 40px 40px;
+}
+
+/* Light-theme right-rail controls use bright tinted surfaces rather than
+   the dark-theme green/maroon tiles.  The matching LightControlIcons keep
+   the symbols crisp without introducing a dark circular background. */
+QPushButton#StartPushButton {
+    color: #075C3C;
+    background-color: #E5F5EC;
+    border: 2px solid #087A4E;
+}
+
+QPushButton#StartPushButton:hover {
+    background-color: #D2EEDD;
+    border-color: #0A9961;
+}
+
+QPushButton#StartPushButton:pressed {
+    background-color: #B9E2CB;
+    border-color: #075C3C;
+}
+
+QPushButton#ResetPushButton {
+    color: #8F1C2E;
+    background-color: #FCE9EC;
+    border: 2px solid #B4233A;
+}
+
+QPushButton#ResetPushButton:hover {
+    background-color: #F7D3D9;
+    border-color: #D74358;
+}
+
+QPushButton#ResetPushButton:pressed {
+    background-color: #EEB9C2;
+    border-color: #8F1C2E;
+}
+
+QPushButton#PositionDUPushButton:checked,
+QPushButton#PositionDDPushButton:checked,
+QPushButton#PositionCLPushButton:checked,
+QPushButton#PositionCDmPushButton:checked,
+QPushButton#PositionCDPushButton:checked,
+QPushButton#PositionCDpPushButton:checked,
+QPushButton#PositionCRPushButton:checked,
+QPushButton#PositionCUpPushButton:checked,
+QPushButton#PositionCUPushButton:checked,
+QPushButton#PositionCUmPushButton:checked {
+    background-color: #CDEAF3;
+    border: 2px solid #007FA8;
+}
+
+
+
+QFrame#PositionButtonsFrame {
+    border: none;
+    background: transparent;
+}
+
+/* -------------------------------------------------------------------------
+   Watch Records tab
+   ------------------------------------------------------------------------- */
+QWidget#WatchRecordsTab {
+    background: transparent;
+}
+
+QFrame#WatchRecordsPanel {
+    background-color: qlineargradient(
+        x1:0, y1:0, x2:0, y2:1,
+        stop:0 #FFFFFF,
+        stop:0.58 #F7FAFC,
+        stop:1 #EEF3F7
+    );
+    border: 1px solid #4D8FAA;
+    border-radius: 7px;
+}
+
+QLabel#WatchRecordsSectionTitle {
+    color: #007FA8;
+    font-size: 11pt;
+    font-weight: 800;
+}
+
+QLabel#WatchRecordsModeStatus {
+    color: #8A5A00;
+    background-color: #FFF4D6;
+    border: 1px solid #C29A45;
+    border-radius: 4px;
+    padding: 2px 7px;
+    font-size: 8pt;
+    font-weight: bold;
+}
+
+QLabel#WatchRecordsSectionSubtitle,
+QLabel#WatchRecordsRuleLabel,
+QLabel#WatchRecordsFieldLabel {
+    color: #52697D;
+    font-size: 8pt;
+    font-weight: bold;
+}
+
+QDateEdit,
+QPlainTextEdit {
+    background-color: #FFFFFF;
+    color: #172838;
+    border: 1px solid #5A8EB4;
+    border-radius: 4px;
+    padding: 3px 6px;
+    font-weight: bold;
+    selection-background-color: #007FA8;
+    selection-color: #FFFFFF;
+}
+
+QDateEdit:focus,
+QPlainTextEdit:focus {
+    border: 1px solid #007FA8;
+    background-color: #EEF5F9;
+}
+
+/* Watch Records date popup: keep weekday names and dates readable on every OS. */
+QCalendarWidget#WatchRecordsCalendar {
+    background-color: #FFFFFF;
+    color: #172838;
+    border: 1px solid #4D8FAA;
+}
+
+QCalendarWidget#WatchRecordsCalendar QWidget#qt_calendar_navigationbar {
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #7795AA;
+}
+
+QCalendarWidget#WatchRecordsCalendar QToolButton {
+    color: #172838;
+    background-color: #FFFFFF;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    padding: 3px 6px;
+    font-weight: bold;
+}
+
+QCalendarWidget#WatchRecordsCalendar QToolButton:hover {
+    color: #172838;
+    background-color: #DCEEF5;
+    border: 1px solid #007FA8;
+}
+
+QCalendarWidget#WatchRecordsCalendar QMenu {
+    background-color: #FFFFFF;
+    color: #172838;
+    border: 1px solid #5A8EB4;
+}
+
+QCalendarWidget#WatchRecordsCalendar QSpinBox {
+    background-color: #FFFFFF;
+    color: #172838;
+    border: 1px solid #5A8EB4;
+}
+
+QCalendarWidget#WatchRecordsCalendar QAbstractItemView:enabled {
+    background-color: #FFFFFF;
+    color: #172838;
+    alternate-background-color: #F3F7FA;
+    selection-background-color: #007FA8;
+    selection-color: #FFFFFF;
+    outline: 0;
+}
+
+QCalendarWidget#WatchRecordsCalendar QAbstractItemView:disabled {
+    background-color: #FFFFFF;
+    color: #70859A;
+}
+
+QPlainTextEdit#WatchRecordsNotesEdit {
+    min-height: 42px;
+}
+
+QTableWidget#WatchRecordsTable {
+    background-color: #FFFFFF;
+    alternate-background-color: #F3F7FA;
+    color: #172838;
+    gridline-color: #9AAEBC;
+    border: 1px solid #7795AA;
+    border-radius: 4px;
+    selection-background-color: #D5EAF2;
+    selection-color: #172838;
+}
+
+QTableWidget#WatchRecordsTable::item {
+    padding: 3px 5px;
+}
+
+QTableWidget#WatchRecordsTable::item:selected {
+    background-color: #D5EAF2;
+    color: #172838;
+    border-top: 1px solid #007FA8;
+    border-bottom: 1px solid #007FA8;
+}
+
+/* Fill the horizontal-header viewport as well as its individual sections.
+   Without this rule, user-resized columns can expose an unthemed strip to the
+   right of the final column. */
+QTableWidget#WatchRecordsTable QHeaderView {
+    background-color: #FFFFFF;
+}
+
+QTableWidget#WatchRecordsTable QHeaderView::section {
+    background-color: #FFFFFF;
+    color: #172838;
+    border: none;
+    border-right: 1px solid #7795AA;
+    border-bottom: 1px solid #7795AA;
+    padding: 4px 5px;
+    font-size: 8pt;
+    font-weight: bold;
+}
+
+QFrame#WatchRecordsActiveCard {
+    background-color: qlineargradient(
+        x1:0, y1:0, x2:1, y2:1,
+        stop:0 #FFFFFF,
+        stop:0.55 #F8FBFD,
+        stop:1 #EEF3F7
+    );
+    border: 1px solid #7795AA;
+    border-radius: 6px;
+}
+
+QLabel#WatchRecordsActiveId {
+    color: #007FA8;
+    font-size: 10pt;
+    font-weight: 800;
+}
+
+QLabel#WatchRecordsActiveDescription {
+    color: #172838;
+    font-size: 8pt;
+    font-weight: bold;
+}
+
+QPushButton#WatchRecordsPrimaryButton {
+    background-color: #007FA8;
+    color: #FFFFFF;
+    border: 1px solid #007FA8;
+}
+
+QPushButton#WatchRecordsSaveButton {
+    background-color: #1B6044;
+    color: #FFFFFF;
+    border: 1px solid #087A4E;
+}
+
+QPushButton#WatchRecordsDeleteButton {
+    background-color: #4A1D2B;
+    color: #FFFFFF;
+    border: 1px solid #D74358;
+}
+
+/* ID selectors above are more specific than the generic QPushButton:disabled
+   rule.  Without matching ID+state selectors, disabled Watch Records actions
+   retained their bright blue/green/red appearance during a measurement even
+   though they could not be clicked. */
+QPushButton#WatchRecordsPrimaryButton:disabled,
+QPushButton#WatchRecordsSaveButton:disabled,
+QPushButton#WatchRecordsDeleteButton:disabled {
+    color: #8598A7;
+    background-color: #E3EAF0;
+    border: 1px solid #A8B7C2;
+}
+
+/* -------------------------------------------------------------------------
+   Stored watch analysis tabs: Radar Display, Dial Trace, Total Trace
+   ------------------------------------------------------------------------- */
+QWidget#DeviationTab,
+QWidget#RadarDisplayTab,
+QWidget#DialPositionTraceTab,
+QWidget#TotalTraceTab,
+QWidget#IsochronismWidget {
+    background: transparent;
+}
+
+QFrame#WatchAnalysisPanel {
+    background-color: qlineargradient(
+        x1:0, y1:0, x2:0, y2:1,
+        stop:0 #FFFFFF,
+        stop:0.58 #F7FAFC,
+        stop:1 #EEF3F7
+    );
+    border: 1px solid #4D8FAA;
+    border-radius: 7px;
+}
+
+QLabel#WatchAnalysisSectionTitle,
+QLabel#WatchAnalysisPlotTitle {
+    color: #007FA8;
+    font-weight: 800;
+}
+
+QLabel#WatchAnalysisSectionTitle {
+    font-size: 11pt;
+}
+
+QLabel#WatchAnalysisPlotTitle {
+    font-size: 9pt;
+}
+
+QLabel#WatchAnalysisActiveRecord {
+    color: #172838;
+    font-size: 8pt;
+    font-weight: bold;
+}
+
+QLabel#WatchAnalysisFieldLabel,
+QLabel#WatchAnalysisHint,
+QLabel#WatchAnalysisStatus {
+    color: #52697D;
+    font-size: 8pt;
+    font-weight: bold;
+}
+
+QLabel#WatchAnalysisLegendItem {
+    color: #405A6E;
+    font-size: 12pt;
+    font-weight: bold;
+}
+
+QLabel#WatchAnalysisStatus {
+    color: #007FA8;
+}
+
+QFrame#WatchAnalysisTolerancePanel {
+    background-color: #FFFFFF;
+    border: 1px solid #9AAEBC;
+    border-radius: 4px;
+}
+
+QLabel#WatchAnalysisToleranceValue {
+    color: #172838;
+    font-size: 8pt;
+    font-weight: bold;
+}
+
+QTableWidget#WatchAnalysisTable {
+    background-color: #FFFFFF;
+    alternate-background-color: #F3F7FA;
+    color: #172838;
+    gridline-color: #9AAEBC;
+    border: 1px solid #7795AA;
+    border-radius: 4px;
+    selection-background-color: #D5EAF2;
+    selection-color: #172838;
+}
+
+QTableWidget#WatchAnalysisTable::item {
+    padding: 4px 5px;
+}
+
+QTableWidget#WatchAnalysisTable QHeaderView::section {
+    background-color: #FFFFFF;
+    color: #172838;
+    border: none;
+    border-right: 1px solid #7795AA;
+    border-bottom: 1px solid #7795AA;
+    padding: 5px;
+    font-size: 8pt;
+    font-weight: bold;
+}
+
+QPushButton#WatchAnalysisPrimaryButton {
+    background-color: #007FA8;
+    color: #FFFFFF;
+    border: 1px solid #007FA8;
+}
+
+QPushButton#WatchAnalysisPrimaryButton:hover {
+    background-color: #009CCB;
+    border: 1px solid #009CCB;
+}
+
+/* Active sound-card calibration: retain the green state even though the
+   Start button is intentionally disabled to prevent a second session. */
+QPushButton#WatchAnalysisPrimaryButton[calibrationRunning="true"],
+QPushButton#WatchAnalysisPrimaryButton[calibrationRunning="true"]:disabled {
+    color: #FFFFFF;
+    background-color: #178A4A;
+    border: 1px solid #126D3B;
+    font-weight: bold;
+}
+
+QLabel#AudioCalibrationStatusLabel[calibrationRunning="true"] {
+    color: #145A32;
+    background-color: #DFF7E8;
+    border: 1px solid #2A9D5B;
+}
+
+
+/* -------------------------------------------------------------------------
+   Designer-owned nested setup/calibration pages
+   ------------------------------------------------------------------------- */
+QWidget#LiveControlSetupPage,
+QWidget#InputDeviceInputSetupPage,
+QWidget#AudioClockCalibrationPage,
+QWidget#AudioCalibrationScrollContents,
+QScrollArea#AudioCalibrationScrollArea,
+QScrollArea#AudioCalibrationScrollArea QWidget#qt_scrollarea_viewport,
+QWidget#PlaybackCalibrationPage,
+QWidget#PlaybackCalibrationScrollContents,
+QScrollArea#PlaybackCalibrationScrollArea,
+QScrollArea#PlaybackCalibrationScrollArea QWidget#qt_scrollarea_viewport {
+    background-color: #FFFFFF;
+    color: #172838;
+}
+
+QFrame#AudioClockCalibrationSetupFrame,
+QFrame#AudioClockCalibrationResultsFrame,
+QFrame#PlaybackCalibrationFrame {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+                                stop:0 #FFFFFF,
+                                stop:0.58 #F7FAFC,
+                                stop:1 #EEF3F7);
+    border: 1px solid #4D8FAA;
+    border-radius: 7px;
+}
+
+QLabel#AudioClockCalibrationTitleLabel {
+    color: #007FA8;
+}
+
+QLabel#AudioClockCalibrationExplanationLabel,
+QLabel#AudioClockCalibrationRequirementsLabel {
+    color: #52697D;
+}
+
+QLabel#AudioCalibrationStatusLabel,
+QLabel#PlaybackCalibrationStatusLabel {
+    color: #172838;
+    background-color: #FFFFFF;
+    border: 1px solid #8BA2B3;
+    border-radius: 4px;
+    padding: 7px;
+}
+
+
+
+QLabel#AudioCalibrationQualityValueLabel,
+QLabel#PlaybackCalibrationQualityValueLabel {
+    border-radius: 4px;
+    padding: 3px 6px;
+    font-weight: bold;
+}
+
+QLabel#AudioCalibrationQualityValueLabel[qualityBand="collecting"],
+QLabel#PlaybackCalibrationQualityValueLabel[qualityBand="collecting"] {
+    color: #8A1C27;
+    background-color: #FCE8EA;
+    border: 1px solid #D95D6A;
+}
+
+QLabel#AudioCalibrationQualityValueLabel[qualityBand="operational"],
+QLabel#PlaybackCalibrationQualityValueLabel[qualityBand="operational"] {
+    color: #6B4A00;
+    background-color: #FFF4CC;
+    border: 1px solid #D6A800;
+}
+
+QLabel#AudioCalibrationQualityValueLabel[qualityBand="precision"],
+QLabel#PlaybackCalibrationQualityValueLabel[qualityBand="precision"] {
+    color: #145A32;
+    background-color: #DFF7E8;
+    border: 1px solid #2A9D5B;
+}
+
+QLabel#AudioCalibrationQualityValueLabel[qualityBand="reference"],
+QLabel#PlaybackCalibrationQualityValueLabel[qualityBand="reference"] {
+    color: #164A7A;
+    background-color: #E4F1FF;
+    border: 1px solid #4C91D1;
+}
+
+QLabel#AudioCalibrationQualityValueLabel[qualityBand="unavailable"],
+QLabel#PlaybackCalibrationQualityValueLabel[qualityBand="unavailable"] {
+    color: #52697D;
+    background-color: transparent;
+    border: 1px solid transparent;
+}
+
+QTabWidget#LiveControlSubTabWidget,
+QTabWidget#InputDeviceSubTabWidget {
+    background: transparent;
+    border: none;
+}
+
+QTabWidget#LiveControlSubTabWidget::pane,
+QTabWidget#InputDeviceSubTabWidget::pane {
+    border: 1px solid #4D8FAA;
+    border-radius: 7px;
+    background-color: #FFFFFF;
+    top: -1px;
+}
+
+QTabWidget#LiveControlSubTabWidget QTabBar::tab,
+QTabWidget#InputDeviceSubTabWidget QTabBar::tab {
+    color: #52697D;
+    background-color: #E3EAF0;
+    border: 1px solid #8BA2B3;
+    border-bottom: none;
+    padding: 5px 10px;
+    min-height: 20px;
+}
+
+QTabWidget#LiveControlSubTabWidget QTabBar::tab:selected,
+QTabWidget#InputDeviceSubTabWidget QTabBar::tab:selected {
+    color: #172838;
+    background-color: #D5EAF2;
+    border: 1px solid #007FA8;
+    border-bottom: 1px solid #D5EAF2;
+}
+
+QTabWidget#LiveControlSubTabWidget QTabBar::tab:hover,
+QTabWidget#InputDeviceSubTabWidget QTabBar::tab:hover {
+    color: #172838;
+    background-color: #DCEEF5;
+}

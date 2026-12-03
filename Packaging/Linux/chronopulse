@@ -1,0 +1,8 @@
+#!/bin/sh
+# System launcher for the self-contained Linux package.
+# INSTALL_RPATH normally finds the private Qt libraries. LD_LIBRARY_PATH is
+# retained as a defensive fallback for older or unusual Linux installations.
+CHRONOPULSE_ROOT=/opt/chronopulse
+export LD_LIBRARY_PATH="${CHRONOPULSE_ROOT}/lib${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"
+export QT_PLUGIN_PATH="${CHRONOPULSE_ROOT}/plugins${QT_PLUGIN_PATH:+:${QT_PLUGIN_PATH}}"
+exec "${CHRONOPULSE_ROOT}/bin/ChronoPulse" "$@"
